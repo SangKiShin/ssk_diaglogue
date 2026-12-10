@@ -10,7 +10,7 @@ import random
 from PIL import Image
 
 from engine import (W, H, catmull, stroke, hatch, fill_ink, ellipse_poly, blob,
-                    Layer, smoothstep)
+                    Layer, smoothstep, solid)
 
 HORIZON = 636
 
@@ -35,18 +35,20 @@ CHEST = _dy([(1176, 672), (1116, 620), (1074, 566), (1052, 514), (1046, 488)])
 SHOULDER = (1052, 448)
 HEAD_C = (1000, 336)
 HEAD_TILT = -11.0
-# 머리: 뾰족한 앞머리+뒷머리 실루엣 (만화식 머리 뭉치)
-HAIR = rot_pts(_dy([(956, 338), (960, 318), (976, 308), (998, 304), (1020, 308), (1038, 320),
-                    (1050, 338), (1054, 362), (1048, 390), (1036, 412), (1024, 424),
-                    (1014, 440), (1004, 424), (994, 438), (988, 418),
-                    (992, 398), (984, 386), (974, 376), (964, 380), (956, 362), (948, 372),
-                    (946, 354), (952, 346)]), HEAD_C, HEAD_TILT)
+# 머리: 매끈한 볼륨의 머리 뭉치. 아래쪽 지그재그(톱니)는 없애고
+# 이마 앞머리 한 가닥만 남긴다. 얼굴은 코·입술의 돌출을 줄여 둥글게.
+HAIR = rot_pts(_dy([(958, 352), (960, 324), (976, 308), (998, 302), (1020, 306), (1038, 318),
+                    (1050, 336), (1054, 360), (1048, 388), (1036, 410), (1022, 426),
+                    (1006, 434), (992, 428), (984, 412), (980, 392), (972, 372),
+                    (962, 358), (954, 356)]), HEAD_C, HEAD_TILT)
 # 얼굴 옆선: 이마→콧등→입술→턱 (만화 프로파일)
-FACE = rot_pts(_dy([(952, 344), (944, 358), (940, 368), (928, 382), (936, 390), (932, 398),
-                    (936, 404), (938, 416), (946, 428), (960, 438), (978, 444)]), HEAD_C, HEAD_TILT)
+FACE = rot_pts(_dy([(954, 346), (946, 360), (940, 372), (932, 384), (938, 392), (936, 400),
+                    (940, 408), (944, 420), (954, 432), (968, 440), (982, 444)]), HEAD_C, HEAD_TILT)
+# 목: 머리 아래에서 어깨로 이어지는 사다리꼴. 목이 끊겨 보이는 원인이었다.
+NECK_POLY = _dy([(978, 420), (1004, 428), (1022, 478), (992, 482)])
 NECKLINE = _dy([(1000, 440), (1012, 452), (1024, 468)])
 FAR_LEG = [(1220, 660), (962, 692), (952, 872), (892, 894)]
-FOOT = [(898, 864), (894, 898), (830, 898), (818, 886), (838, 878), (896, 862)]
+FOOT = [(904, 856), (902, 898), (812, 902), (794, 888), (818, 874), (882, 854)]
 # 인물·벤치 그룹을 우하단으로 밀어 말풍선이 화면을 크게 차지하게 한다
 SX, SY = 260, 140
 
@@ -103,13 +105,14 @@ def build_scene():
     # ---- 배경: 지평선 + 바닥 해칭 + 잔디/낙엽/새
     bg = new("bg", seed=11, reveal=(0.7, 2.1), direction=(1.0, 0.25), blur=0.6)
     d = bg.d
+    # 지평선은 옅게. 말풍선·인물을 가로지르며 그림을 나누던 선이었다.
     stroke(d, [(90, HORIZON), (600, HORIZON - 8), (1150, HORIZON + 4), (1830, HORIZON - 6)],
-           value=(120, 120, 124), alpha=110, width=1.6, wob=1.4, seed=3, passes=1, skip=0.16)
+           value=(150, 150, 154), alpha=55, width=1.4, wob=1.4, seed=3, passes=1, skip=0.16)
     hatch(d, [[(20, HORIZON + 6), (1900, HORIZON - 2), (1900, 760), (20, 766)]],
-          angle=2, spacing=26, value=(150, 150, 154), alpha=70, seed=5,
+          angle=2, spacing=38, value=(165, 165, 169), alpha=45, seed=5,
           dash=(10, 34, 22), width=1.3)
     hatch(d, [[(0, 768), (1920, 762), (1920, 1080), (0, 1080)]],
-          angle=3, spacing=23, value=(135, 135, 139), alpha=85, seed=6,
+          angle=3, spacing=34, value=(155, 155, 159), alpha=55, seed=6,
           dash=(14, 40, 26), width=1.4)
     rnd = random.Random(21)
     for i in range(120):  # 바닥 흩뿌린 짧은 선
@@ -142,17 +145,15 @@ def build_scene():
             stroke(d, [(x, y), (x + sgn * s * 0.5, y - s * 0.42), (x + sgn * s, y - s * 0.12)],
                    value=(78, 78, 82), alpha=165, width=1.5, wob=1.0,
                    seed=int(x + sgn), passes=1, skip=0.04, step=5)
-    # 먼 나무(왼쪽) + 덤불(오른쪽) — 만화 배경 요소
-    stroke(d, [(190, 902), (198, 800), (194, 700), (198, 672)], value=(84, 84, 88), alpha=200,
-           width=3.6, wob=1.4, seed=71)
-    stroke(d, [(214, 900), (208, 800), (204, 706), (206, 678)], value=(118, 118, 122), alpha=120,
-           width=2.0, wob=1.2, seed=72, passes=1)
-    can = blob(200, 620, 80, 60, bumps=8, seed=73)
-    stroke(d, can + [can[0]], value=(72, 72, 76), alpha=190, width=2.4, wob=1.4,
+    # 왼쪽 나무는 말풍선에 겹쳐 잘리던 요소라 뺐다. 대신 말풍선 아래,
+    # 바닥에 닿은 낮은 덤불을 둔다. 줄기는 땅까지 이어진다.
+    bsh_l = blob(210, 852, 74, 52, bumps=6, seed=73, amp=0.12)
+    solid(bg, [bsh_l])
+    stroke(d, bsh_l + [bsh_l[0]], value=(72, 72, 76), alpha=190, width=2.4, wob=1.4,
            seed=74, passes=2, step=6)
-    hatch(d, [can], angle=-35, spacing=12, value=(130, 130, 134), alpha=60, seed=75,
+    hatch(d, [bsh_l], angle=-35, spacing=12, value=(130, 130, 134), alpha=60, seed=75,
           dash=(14, 30, 12), width=1.4)
-    bsh = blob(1832, 824, 66, 26, bumps=6, seed=76, amp=0.12)
+    bsh = blob(1832, 868, 66, 36, bumps=6, seed=76, amp=0.12)
     stroke(d, bsh + [bsh[0]], value=(84, 84, 88), alpha=170, width=2.0, wob=1.2,
            seed=77, passes=1, step=5)
     hatch(d, [bsh], angle=15, spacing=9, value=(124, 124, 128), alpha=70, seed=78,
@@ -164,8 +165,12 @@ def build_scene():
     # ---- 벤치
     bench = new("bench", seed=12, reveal=(1.9, 3.15), direction=(1.0, 0.15), blur=0.55, gain=1.08)
     d = bench.d
-    SX0, SX1, SY0, SY1 = 656, 1564, 712, 740
-    BX0, BX1, BY0 = 1440, 1516, 498
+    # 등받이는 인물 엉덩이 바로 뒤에 붙인다. 전에 있던 등받이는 인물에서
+    # 230px 떨어진 채 오른쪽 끝에 떠 있었다.
+    SX0, SX1, SY0, SY1 = 656, 1420, 706, 742
+    BX0, BX1, BY0 = 1280, 1362, 498
+    solid(bench, [[(SX0, SY0), (SX1, SY0), (SX1, SY1), (SX0, SY1)],
+                  [(BX0, BY0), (BX1, BY0), (BX1, SY0), (BX0, SY0)]])
     stroke(d, [(SX0, SY0), (SX1, SY0)], value=(44, 44, 48), alpha=225, width=3.4, wob=1.8, seed=13)
     stroke(d, [(SX0, SY1), (SX1, SY1)], value=(58, 58, 62), alpha=190, width=2.2, wob=1.8, seed=14)
     stroke(d, [(SX0, SY0), (SX0, SY1)], value=(58, 58, 62), alpha=190, width=2.2, wob=1.4, seed=15)
@@ -180,10 +185,10 @@ def build_scene():
           value=(122, 122, 126), alpha=75, seed=95, dash=(18, 40, 8), width=1.3)
     hatch(d, [[(SX0 + 6, SY0 + 3), (SX1 - 24, SY0 + 3), (SX1 - 24, SY1 - 3), (SX0 + 6, SY1 - 3)]],
           angle=4, spacing=7, value=(126, 126, 130), alpha=70, seed=20, dash=(18, 40, 12), width=1.3)
-    for (xa, xb, s) in ((706, 734, 21), (1444, 1472, 22)):
+    for (xa, xb, s) in ((706, 734, 21), (1300, 1328, 22)):
         stroke(d, [(xa, SY1), (xb - 6, 902)], value=(48, 48, 52), alpha=208, width=2.4, wob=1.6, seed=s)
         stroke(d, [(xb, SY1), (xa + 8, 902)], value=(70, 70, 74), alpha=165, width=1.9, wob=1.6, seed=s + 1)
-    stroke(d, [(716, 836), (1456, 850)], value=(88, 88, 92), alpha=160, width=1.9, wob=1.6, seed=25)
+    stroke(d, [(716, 836), (1312, 850)], value=(88, 88, 92), alpha=160, width=1.9, wob=1.6, seed=25)
     stroke(d, [(716, 836), (718, 894)], value=(96, 96, 100), alpha=145, width=1.7, wob=1.2, seed=26)
     # 바닥 그림자: 단색에 가까운 회색 덩어리(만화식)
     fill_ink(d, [ellipse_poly(1090, 906, 500, 24, n=30)], angle=3, value=(124, 124, 128),
@@ -191,7 +196,7 @@ def build_scene():
     fill_ink(d, [ellipse_poly(1090, 906, 310, 16, n=26)], angle=3, value=(102, 102, 106),
              alpha=70, seed=28, spacing=3.2, width=2.0)
     # 좌판 아래 단면
-    fill_ink(d, [[(664, 744), (1548, 744), (1548, 754), (664, 754)]], angle=3,
+    fill_ink(d, [[(664, 744), (1412, 744), (1412, 754), (664, 754)]], angle=3,
              value=(94, 94, 98), alpha=70, seed=29, spacing=3.0, width=2.0)
 
     # ---- 사람 (다리 → 몸통 → 머리 → 팔)
@@ -210,10 +215,13 @@ def build_scene():
     hatch(d, [fshoe], angle=18, spacing=6, value=(128, 128, 132), alpha=75, seed=86,
           dash=(8, 18, 6), width=1.2)
     # 왼(가까운) 다리: 바지 볼륨(닫힌 형태) + 무릎 주름
-    OUT_LEG = [(1216, 650), (1096, 660), (990, 668), (902, 678), (894, 770), (894, 858)]
-    IN_LEG = [(1208, 690), (1074, 696), (966, 702), (920, 706), (918, 796), (910, 856)]
+    # 정강이는 전에 24px로 너무 가늘어 선처럼 보였다. 48px로 넓힌다.
+    OUT_LEG = [(1216, 650), (1096, 660), (990, 668), (902, 678), (884, 770), (880, 856)]
+    IN_LEG = [(1208, 690), (1074, 696), (966, 702), (928, 708), (930, 796), (928, 854)]
     trouser = catmull(OUT_LEG, 8) + list(reversed(catmull(IN_LEG, 8)))
-    hatch(d, [trouser], angle=80, spacing=8, value=(118, 118, 122), alpha=95, seed=39,
+    solid(legs, [trouser])
+    # 해칭은 한 방향만 옅게. 교차 해칭이 바지를 더럽게 보이게 했다.
+    hatch(d, [trouser], angle=80, spacing=11, value=(130, 130, 134), alpha=60, seed=39,
           dash=(16, 34, 8), width=1.5)
     stroke(d, catmull(OUT_LEG, 8), value=(42, 42, 46), alpha=222, width=3.2, wob=1.6, seed=34)
     stroke(d, catmull(IN_LEG, 8), value=(76, 76, 80), alpha=170, width=2.0, wob=1.3, seed=35, passes=1)
@@ -226,23 +234,24 @@ def build_scene():
     stroke(d, FOOT + [FOOT[0]], value=(46, 46, 50), alpha=222, width=3.0, wob=1.3, seed=41)
     fill_ink(d, [FOOT + [FOOT[0]]], angle=-24, value=(88, 88, 92), alpha=95, seed=87,
              spacing=3.6, width=2.2)
-    stroke(d, [(894, 896), (836, 896)], value=(40, 40, 44), alpha=225, width=3.4, wob=1.0, seed=88)
+    solid(legs, [FOOT + [FOOT[0]]])
+    stroke(d, [(902, 898), (812, 900)], value=(40, 40, 44), alpha=225, width=3.4, wob=1.0, seed=88)
     # 앉은 자세: 엉덩이가 좌판에 닿는 곡선
     stroke(d, catmull([(1216, 652), (1240, 670), (1250, 704), (1206, 712), (1140, 713)], 8),
            value=(58, 58, 62), alpha=195, width=2.4, wob=1.5, seed=38)
 
     torso = new("torso", seed=41, reveal=(3.5, 4.45), direction=(0.15, 1.0), blur=0.5, gain=1.16)
     d = torso.d
+    solid(torso, [BACK + list(reversed(CHEST))])
     stroke(d, catmull(BACK, 12), value=(40, 40, 44), alpha=218, width=3.0, wob=1.9, seed=42)
     stroke(d, catmull(CHEST, 10), value=(58, 58, 62), alpha=190, width=2.3, wob=1.7, seed=43)
     stroke(d, catmull([(1024, 468), (1046, 462), (1068, 474), (1080, 490)], 8),
            value=(48, 48, 52), alpha=205, width=2.3, wob=1.4, seed=44)
     stroke(d, catmull([SHOULDER, (1078, 486), (1100, 508), (1112, 534)], 8),
            value=(76, 76, 80), alpha=155, width=1.8, wob=1.3, seed=45, passes=1)
-    hatch(d, [BACK + list(reversed(CHEST))], angle=-40, spacing=8,
-          value=(120, 120, 124), alpha=100, seed=46, dash=(16, 34, 8), width=1.5)
-    hatch(d, [BACK + list(reversed(CHEST))], angle=34, spacing=13,
-          value=(132, 132, 136), alpha=70, seed=47, dash=(14, 30, 10), width=1.3)
+    # 몸통 해칭은 등 쪽 한 방향만 옅게. 교차 해칭이 자루처럼 보이게 했다.
+    hatch(d, [BACK + list(reversed(CHEST))], angle=-40, spacing=12,
+          value=(132, 132, 136), alpha=55, seed=46, dash=(16, 34, 8), width=1.5)
     # 옷감 디테일: 옷깃·단·소매선·턱밑 그림자 (만화 의상 기호)
     stroke(d, _dy([(1022, 468), (1044, 478), (1064, 486)]), value=(52, 52, 56), alpha=200,
            width=2.4, wob=1.0, seed=90)
@@ -258,8 +267,12 @@ def build_scene():
     head = new("head", seed=51, reveal=(4.2, 4.95), direction=(0.25, 1.0), blur=0.45, gain=1.16)
     d = head.d
     HP = lambda pts: rot_pts(_dy(pts), HEAD_C, HEAD_TILT)
+    # 머리·얼굴·목을 실루엣으로 채워 몸통 선이 비치지 않게 한다.
+    solid(head, [HAIR, ellipse_poly(972, 394, 38, 50, n=24, rot=-0.2), NECK_POLY])
     # 얼굴 옆선: 이마→콧등→입술→턱 (만화 프로파일)
     stroke(d, catmull(FACE, 9), value=(40, 40, 44), alpha=225, width=3.0, wob=1.2, seed=54)
+    stroke(d, [NECK_POLY[0], NECK_POLY[3]], value=(54, 54, 58), alpha=195, width=2.2, wob=1.0, seed=55)
+    stroke(d, [NECK_POLY[1], NECK_POLY[2]], value=(54, 54, 58), alpha=195, width=2.2, wob=1.0, seed=56)
     # 머리카락: 진한 목탄 채움 + 뾰족 윤곽
     fill_ink(d, [HAIR], angle=72, value=(58, 58, 62), alpha=120, seed=61, spacing=3.0, width=2.4)
     fill_ink(d, [HAIR], angle=12, value=(72, 72, 76), alpha=55, seed=62, spacing=4.4, width=2.0)
@@ -296,7 +309,8 @@ def build_scene():
     UP_OUT = [(1062, 464), (1050, 540), (1042, 600), (1040, 634)]
     UP_IN = [(1040, 470), (1024, 548), (1018, 608), (1024, 636)]
     sleeve = catmull(UP_OUT, 10) + list(reversed(catmull(UP_IN, 10)))
-    hatch(d, [sleeve], angle=-58, spacing=8, value=(126, 126, 130), alpha=78, seed=74,
+    solid(arm, [sleeve])
+    hatch(d, [sleeve], angle=-58, spacing=11, value=(132, 132, 136), alpha=55, seed=74,
           dash=(14, 32, 8), width=1.4)
     stroke(d, catmull(UP_OUT, 10), value=(44, 44, 48), alpha=215, width=2.8, wob=1.5, seed=72)
     stroke(d, catmull(UP_IN, 10), value=(78, 78, 82), alpha=160, width=1.9, wob=1.3, seed=73, passes=1)
@@ -306,7 +320,8 @@ def build_scene():
     FO_OUT = [(1040, 636), (1000, 654), (962, 662), (936, 660)]
     FO_IN = [(1032, 654), (996, 672), (958, 682), (934, 682)]
     fore = catmull(FO_OUT, 9) + list(reversed(catmull(FO_IN, 9)))
-    hatch(d, [fore], angle=-18, spacing=8, value=(128, 128, 132), alpha=68, seed=78,
+    solid(arm, [fore])
+    hatch(d, [fore], angle=-18, spacing=11, value=(134, 134, 138), alpha=50, seed=78,
           dash=(12, 30, 8), width=1.3)
     stroke(d, catmull(FO_OUT, 9), value=(42, 42, 46), alpha=215, width=2.6, wob=1.4, seed=76)
     stroke(d, catmull(FO_IN, 9), value=(84, 84, 88), alpha=150, width=1.8, wob=1.2, seed=77, passes=1)
@@ -340,12 +355,10 @@ def build_scene():
            seed=94, passes=1, skip=0.12, step=6)
 
     # 인물·벤치 그룹을 (SX, SY)만큼 우하단으로 이동 (좌표 개별 수정 없이 그룹 이동)
+    # Layer.move()는 잉크와 실루엣 마스크를 함께 옮긴다.
     if SX or SY:
         for name in ("bench", "legs", "torso", "head", "arm"):
-            ly = L[name]
-            moved = Image.new("RGB", (W, H), (255, 255, 255))
-            moved.paste(ly.img, (SX, SY))
-            ly.img = moved
+            L[name].move(SX, SY)
 
     for ly in L.values():
         ly.prep()

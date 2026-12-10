@@ -9,6 +9,8 @@ hold → 페이드아웃을 줄 수만큼 반복한다. 화면·질감·인물 �
   python3 make_dialogue.py --scene reading sample_dialogue.txt    # 씬 지정
   python3 make_dialogue.py sample_dialogue.txt stills 8 12 20     # 미리보기 PNG
   python3 make_dialogue.py my.txt -o out/x.mp4 --cps 12 --hold 1.2
+  python3 make_dialogue.py my.txt --reveal-scale 0.25             # 씬 그려짐 4배 빠르게
+  python3 make_dialogue.py my.txt --reveal-scale 0                # 리빌 없이 바로 시작
 """
 import argparse
 import math
@@ -139,12 +141,26 @@ def read_lines(path):
 
 # ------------------------------------------------------------------ scene ---
 class DialogueScene:
-    def __init__(self, scene, lines, hold=1.4, cps=10.0):
+    def __init__(self, scene, lines, hold=1.4, cps=10.0, reveal_scale=1.0):
         self.s = scene
         self.L = scene.build_scene()
-        # 첫 말풍선 시각 = 씬 리빌이 모두 끝나는 시각 + 여유
+        # 리빌 속도 조절: 레이어의 리빌 구간을 통째로 압축한다.
+        # reveal_scale=0이면 리빌을 없애(레이어에 reveal=None) 씬이 처음부터
+        # 다 그려진 상태로 시작한다. 모놀로그에서 문장마다 반복되는
+        # 6초 인트로를 줄이는 용도다. 기본 1.0이면 기존 동작과 같다.
+        if reveal_scale != 1.0:
+            for ly in self.L.values():
+                if ly.reveal is None:
+                    continue
+                if reveal_scale <= 0:
+                    ly.reveal = None
+                else:
+                    t0, t1 = ly.reveal
+                    ly.reveal = (t0 * reveal_scale, t1 * reveal_scale)
+        # 첫 말풍선 시각 = 씬 리빌이 모두 끝나는 시각 + 여유.
+        # 리빌이 하나도 없으면(전부 skip) 기다릴 것이 없으니 여유만 둔다.
         reveal_ends = [ly.reveal[1] for ly in self.L.values() if ly.reveal]
-        self.intro_end = (max(reveal_ends) if reveal_ends else 5.55) + INTRO_MARGIN
+        self.intro_end = (max(reveal_ends) if reveal_ends else 0.0) + INTRO_MARGIN
         self.paper = eng.make_paper()
         self.vig = eng.make_vignette()
         self.grain = eng.make_grain()
@@ -170,13 +186,20 @@ class DialogueScene:
         for name, sh in s.ORDER:
             ly = L[name]
             a = eng.layer_canvas(ly, t)
-            if a is None:
+            occ = eng.layer_occ_canvas(ly, t)
+            if a is None and occ is None:
                 continue
             if sh is not None:
                 dx, dy = sh(t)
                 if abs(dx) > 0.01 or abs(dy) > 0.01:
-                    a = eng.shift2d(a, dy, dx)
-            eng.composite(out, a, ly.bbox)
+                    if a is not None:
+                        a = eng.shift2d(a, dy, dx)
+                    if occ is not None:
+                        occ = eng.shift2d(occ, dy, dx)
+            if occ is not None:
+                eng.composite(out, occ, ly.bbox, ink=(eng.PAPER[0], eng.PAPER[1], eng.PAPER[2]))
+            if a is not None:
+                eng.composite(out, a, ly.bbox)
         # 2) 활성 대사 말풍선 (꼬리 → 구름 → 문구)
         seg = self.active(t)
         if seg:
@@ -225,6 +248,8 @@ def main():
                     help="출력 mp4 경로(기본 out/dialogue_<씬>.mp4)")
     ap.add_argument("--hold", type=float, default=1.4, help="타이핑 끝 후 유지(초, 기본 1.4)")
     ap.add_argument("--cps", type=float, default=10.0, help="타이핑 속도(자/초, 기본 10)")
+    ap.add_argument("--reveal-scale", type=float, default=1.0,
+                    help="씬 그려짐(리빌) 속도 배율(기본 1.0, 0.25면 4배 빠름, 0이면 리빌 없음)")
     ap.add_argument("--poster-t", type=float, default=None, help="포스터 시각(초)")
     args = ap.parse_args()
 
@@ -232,7 +257,8 @@ def main():
     if not lines:
         sys.exit("대사가 없습니다: %s" % args.script)
     scene = eng.load_scene(args.scene)
-    sc = DialogueScene(scene, lines, hold=args.hold, cps=args.cps)
+    sc = DialogueScene(scene, lines, hold=args.hold, cps=args.cps,
+                       reveal_scale=args.reveal_scale)
     print("scene=%s  lines=%d  duration=%.2fs" % (args.scene, len(lines), sc.dur))
     for i, seg in enumerate(sc.segs):
         print("  [%d] pop %.2f  type %.2f-%.2f  end %.2f  (%d자)" % (

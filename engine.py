@@ -32,8 +32,25 @@ FPS = 30
 INK = np.array([46, 46, 50], np.float32) / 255.0
 PAPER = np.array([240, 240, 238], np.float32) / 255.0
 
-FONT_B = "/usr/share/fonts/truetype/nanum/NanumSquareB.ttf"
-FONT_R = "/usr/share/fonts/truetype/nanum/NanumSquareR.ttf"
+def _pick_font(bold):
+    """NanumSquare가 없는 머신에서도 렌더가 되도록 폴백을 탄다."""
+    cands = [
+        "/usr/share/fonts/truetype/nanum/NanumSquareB.ttf" if bold else
+        "/usr/share/fonts/truetype/nanum/NanumSquareR.ttf",
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc" if bold else
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ]
+    for p in cands:
+        if os.path.exists(p):
+            return p
+    return cands[0]
+
+
+FONT_B = _pick_font(True)
+FONT_R = _pick_font(False)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
@@ -121,8 +138,8 @@ def wobble(pts, amp=1.7, seed=0):
     return res
 
 
-def stroke(d, pts, value=(48, 48, 52), alpha=205, width=2.2, wob=1.7,
-           seed=0, passes=2, skip=0.05, step=4.0):
+def stroke(d, pts, value=(48, 48, 52), alpha=205, width=2.2, wob=1.2,
+           seed=0, passes=2, skip=0.03, step=4.0):
     """목탄 선: 여러 번 덧그리고, 군데군데 끊긴다."""
     if len(pts) < 2:
         return
@@ -241,6 +258,19 @@ def blob(cx, cy, rx, ry, bumps=7, seed=0, amp=0.085, n=420):
     return pts
 
 
+def solid(layer, polys):
+    """닫힌 형태의 실루엣을 불투명하게 만든다.
+
+    기존에는 레이어가 선·해칭만으로 이뤄져 흰 바탕이 투명했고, 겹친
+    레이어의 선이 그대로 비쳐 그림이 거미줄처럼 보였다. solid()로 채운
+    영역은 합성 시 먼저 종이색으로 덮은 뒤 그 위에 잉크를 올리므로,
+    위에 오는 형태가 아래 형태를 가린다. polys는 다각형 리스트.
+    """
+    for poly in polys:
+        if len(poly) >= 3:
+            layer.occ_d.polygon([(float(x), float(y)) for x, y in poly], fill=255)
+
+
 # ------------------------------------------------------------------ layers ---
 class Layer:
     def __init__(self, name, seed, reveal=None, direction=(1, 0), opacity=1.0,
@@ -248,6 +278,9 @@ class Layer:
         self.name = name
         self.img = Image.new("RGB", (W, H), (255, 255, 255))
         self.d = ImageDraw.Draw(self.img, "RGBA")
+        # 불투명 실루엣 마스크 (solid()가 채운다). 흰색=종이색으로 덮는다.
+        self.occ = Image.new("L", (W, H), 0)
+        self.occ_d = ImageDraw.Draw(self.occ)
         self.seed = seed
         self.reveal = reveal
         self.direction = direction
@@ -258,6 +291,19 @@ class Layer:
         self.gain = gain
         self.ready = False
 
+    def move(self, dx, dy):
+        """레이어 전체(잉크 + 실루엣 마스크)를 (dx, dy)만큼 이동한다."""
+        if dx or dy:
+            moved = Image.new("RGB", (W, H), (255, 255, 255))
+            moved.paste(self.img, (dx, dy))
+            self.img = moved
+            moved_occ = Image.new("L", (W, H), 0)
+            moved_occ.paste(self.occ, (dx, dy))
+            self.occ = moved_occ
+            self.occ_d = ImageDraw.Draw(self.occ)
+            # d는 img에 대한 Draw이므로 다시 만든다.
+            self.d = ImageDraw.Draw(self.img, "RGBA")
+
     def prep(self):
         if self.ready:
             return
@@ -267,10 +313,13 @@ class Layer:
             g = self.gain
             self.img = self.img.point(lambda v: int(max(0, min(255, 255 - (255 - v) * g))))
         a = 1.0 - np.asarray(self.img.convert("L"), np.float32) / 255.0
-        ys, xs = np.nonzero(a > 0.015)
+        occ = np.asarray(self.occ, np.float32) / 255.0
+        # 실루엣만 있고 잉크가 옅은 레이어도 bbox에 포함한다.
+        ys, xs = np.nonzero((a > 0.015) | (occ > 0.02))
         if len(ys) == 0:
             self.bbox = (0, 0, 1, 1)
             self.alpha = a
+            self.occ_alpha = occ
             self.order = None
             self.ready = True
             return
@@ -280,6 +329,7 @@ class Layer:
         y1 = min(H, int(ys.max()) + 4)
         self.bbox = (x0, y0, x1, y1)
         self.alpha = a
+        self.occ_alpha = occ
         if self.reveal:
             self.order = build_order(x1 - x0, y1 - y0, self.direction, self.seed)
         else:
@@ -365,23 +415,52 @@ def pop_composite(out, layer, scale, cx, cy, dx=0.0, dy=0.0, fade=1.0):
     composite(out, a, (px0, py0, px1, py1))
 
 
+def _reveal_mask(layer, t):
+    """리빌 진행 마스크(av) 또는 None. 잉크와 실루엣이 같은 타이밍으로 드러나게 한다."""
+    if not layer.reveal:
+        return None
+    if getattr(layer, "order", None) is None:
+        # 잉크·실루엣이 없는 빈 레이어(소품 'none' 등): 드러낼 것이 없다.
+        return None
+    t0, t1 = layer.reveal
+    if t <= t0:
+        return None
+    r = smoothstep((t - t0) / (t1 - t0))
+    thresh = -0.12 + 1.30 * r
+    av = np.clip((thresh - layer.order) / 0.09, 0, 1)
+    return av if av.max() > 0.002 else None
+
+
 def layer_canvas(layer, t):
     x0, y0, x1, y1 = layer.bbox
-    if layer.reveal:
-        t0, t1 = layer.reveal
-        if t <= t0:
-            return None
-        r = smoothstep((t - t0) / (t1 - t0))
-        thresh = -0.12 + 1.30 * r
-        av = np.clip((thresh - layer.order) / 0.09, 0, 1)
-        if av.max() <= 0.002:
-            return None
-        a = layer.alpha[y0:y1, x0:x1] * av
-    else:
-        a = layer.alpha[y0:y1, x0:x1]
+    av = _reveal_mask(layer, t)
+    if layer.reveal and av is None:
+        return None
+    a = layer.alpha[y0:y1, x0:x1]
+    if av is not None:
+        a = a * av
     if layer.opacity != 1.0:
         a = a * layer.opacity
     return a
+
+
+def layer_occ_canvas(layer, t):
+    """실루엣 마스크(종이색으로 덮을 영역). 잉크가 없으면 None."""
+    occ = getattr(layer, "occ_alpha", None)
+    if occ is None:
+        return None
+    x0, y0, x1, y1 = layer.bbox
+    o = occ[y0:y1, x0:x1]
+    if o.max() <= 0.02:
+        return None
+    av = _reveal_mask(layer, t)
+    if layer.reveal and av is None:
+        return None
+    if av is not None:
+        o = o * av
+    if layer.opacity != 1.0:
+        o = o * layer.opacity
+    return o
 
 
 def draw_dust(out, dust, t):
@@ -518,13 +597,22 @@ class Scene:
         for name, sh in s.ORDER:
             ly = L[name]
             a = layer_canvas(ly, t)
-            if a is None:
+            occ = layer_occ_canvas(ly, t)
+            if a is None and occ is None:
                 continue
             if sh is not None:
                 dx, dy = sh(t)
                 if abs(dx) > 0.01 or abs(dy) > 0.01:
-                    a = shift2d(a, dy, dx)
-            composite(out, a, ly.bbox)
+                    if a is not None:
+                        a = shift2d(a, dy, dx)
+                    if occ is not None:
+                        occ = shift2d(occ, dy, dx)
+            if occ is not None:
+                # 실루엣 안을 먼저 종이색으로 덮어 아래 레이어 선이 비치지 않게 한다.
+                # 단, 잉크가 이미 있는 곳은 잉크 합성이 덮으므로 순서가 중요하다.
+                composite(out, occ, ly.bbox, ink=(PAPER[0], PAPER[1], PAPER[2]))
+            if a is not None:
+                composite(out, a, ly.bbox)
         # 2) 생각풍선: 꼬리 → 구름 → 문구
         for i in range(len(s.TRAILS)):
             ly = L["trail%d" % i]
