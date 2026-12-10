@@ -8,7 +8,7 @@ import math
 import random
 
 from engine import (catmull, stroke, hatch, fill_ink, ellipse_poly, blob,
-                    Layer, smoothstep)
+                    Layer, smoothstep, solid)
 
 # ------------------------------------------------------------------ pose ---
 # 좌향 프로파일로 앉아 클래식 기타를 연주하는 자세
@@ -29,14 +29,14 @@ def rot_pts(pts, c, deg):
 # 머리 (bench 씬과 같은 좌향 프로파일 골격)
 HEAD_C = (1000.0, 336.0)
 HEAD_TILT = -11.0
-HAIR = rot_pts(_dy([(956, 338), (960, 318), (976, 308), (998, 304), (1020, 308), (1038, 320),
-                    (1050, 338), (1054, 362), (1048, 390), (1036, 412), (1024, 424),
-                    (1014, 440), (1004, 424), (994, 438), (988, 418),
-                    (992, 398), (984, 386), (974, 376), (964, 380), (956, 362), (948, 372),
-                    (946, 354), (952, 346)]), HEAD_C, HEAD_TILT)
-FACE = rot_pts(_dy([(952, 344), (944, 358), (940, 368), (928, 382), (936, 390), (932, 398),
-                    (936, 404), (938, 416), (946, 428), (960, 438), (978, 444)]), HEAD_C, HEAD_TILT)
+HAIR = rot_pts(_dy([(958, 352), (960, 324), (976, 308), (998, 302), (1020, 306), (1038, 318),
+                    (1050, 336), (1054, 360), (1048, 388), (1036, 410), (1022, 426),
+                    (1006, 434), (992, 428), (984, 412), (980, 392), (972, 372),
+                    (962, 358), (954, 356)]), HEAD_C, HEAD_TILT)
+FACE = rot_pts(_dy([(954, 346), (946, 360), (940, 372), (932, 384), (938, 392), (936, 400),
+                    (940, 408), (944, 420), (954, 432), (968, 440), (982, 444)]), HEAD_C, HEAD_TILT)
 NECKLINE = _dy([(996, 438), (1010, 452), (1022, 468)])
+NECK_POLY = _dy([(978, 420), (1004, 428), (1022, 478), (992, 482)])
 
 # 몸통 (왼쪽으로 살짝 숙인 상체)
 BACK = _dy([(1122, 706), (1098, 620), (1054, 548), (1012, 486), (998, 466)])
@@ -67,12 +67,15 @@ POSTER_PNG = "guitar_poster.png"
 POSTER_T = 12.2
 
 # 기타 로컬 좌표계: 넥이 -y(위)를 향한다. G_ANG만큼 회전해 좌상단으로 눕힌다.
-G_ORG = (1000.0, 695.0)
-G_ANG = -40.0
+# 전에 기타가 너무 커서 몸통을 삼켰다. 0.85배로 줄이고 아래로 내려 몸통 윗부분이 보이게 한다.
+G_ORG = (1020.0, 730.0)
+G_ANG = -35.0
+G_SCALE = 0.85
 
 
 def gpts(pts):
-    return [(x + G_ORG[0], y + G_ORG[1]) for x, y in rot_pts(pts, (0.0, 0.0), G_ANG)]
+    scaled = [(x * G_SCALE, y * G_SCALE) for x, y in pts]
+    return [(x + G_ORG[0], y + G_ORG[1]) for x, y in rot_pts(scaled, (0.0, 0.0), G_ANG)]
 
 
 # ------------------------------------------------------------- motion funcs --
@@ -122,11 +125,8 @@ def build_scene():
     stroke(d, [(90, 820), (600, 812), (1150, 818), (1830, 810)],
            value=(120, 120, 124), alpha=110, width=1.6, wob=1.4, seed=3, passes=1, skip=0.16)
     hatch(d, [[(20, 826), (1900, 818), (1900, 1080), (20, 1080)]],
-          angle=2, spacing=26, value=(150, 150, 154), alpha=70, seed=5,
+          angle=2, spacing=38, value=(165, 165, 169), alpha=45, seed=5,
           dash=(10, 34, 22), width=1.3)
-    hatch(d, [[(0, 828), (1920, 820), (1920, 1080), (0, 1080)]],
-          angle=3, spacing=23, value=(135, 135, 139), alpha=85, seed=6,
-          dash=(14, 40, 26), width=1.4)
     rnd = random.Random(21)
     for i in range(120):
         x = rnd.uniform(10, 1910)
@@ -136,26 +136,31 @@ def build_scene():
                alpha=rnd.randint(50, 105), width=1.3, wob=0.8,
                seed=200 + i, passes=1, skip=0.0, step=6)
 
-    # ---- 뮤직 스탠드 (왼쪽 배경 소품)
+    # ---- 뮤직 스탠드 (왼쪽 배경 소품) — 전에 너무 멀고 작아 탁자처럼 보였다.
+    # 인물 쪽으로 당기고 판을 키워 악보가 읽히게 한다.
     stand = new("stand", seed=14, reveal=(1.4, 2.4), direction=(0.2, 1.0), blur=0.55, gain=1.05)
     d = stand.d
-    stroke(d, [(360, 906), (362, 636)], value=(58, 58, 62), alpha=190, width=2.6, wob=1.2, seed=15)
-    for (x0, y0, x1, y1) in ((362, 862, 304, 906), (362, 862, 420, 906)):
-        stroke(d, [(x0, y0), (x1, y1)], value=(70, 70, 74), alpha=165, width=2.0,
+    stroke(d, [(560, 906), (562, 620)], value=(58, 58, 62), alpha=200, width=3.0, wob=1.2, seed=15)
+    for (x0, y0, x1, y1) in ((562, 862, 500, 906), (562, 862, 624, 906)):
+        stroke(d, [(x0, y0), (x1, y1)], value=(70, 70, 74), alpha=170, width=2.2,
                wob=1.1, seed=int(x0), passes=1)
-    board = [(276, 566), (446, 540), (458, 600), (288, 626)]
-    stroke(d, board + [board[0]], value=(52, 52, 56), alpha=205, width=2.6, wob=1.2, seed=16)
-    hatch(d, [board], angle=8, spacing=9, value=(128, 128, 132), alpha=70, seed=17,
-          dash=(12, 28, 10), width=1.3)
-    for k in range(3):  # 오선 느낌의 가로선
-        yy = 574 + k * 11
-        stroke(d, [(292, yy), (446, yy - 12)], value=(96, 96, 100), alpha=120, width=1.1,
+    board = [(452, 540), (668, 512), (682, 588), (466, 616)]
+    solid(stand, [board])
+    stroke(d, board + [board[0]], value=(52, 52, 56), alpha=215, width=2.8, wob=1.2, seed=16)
+    # 오선 5줄 + 음표 점
+    for k in range(5):
+        yy = 552 + k * 9
+        stroke(d, [(470, yy), (652, yy - 14)], value=(96, 96, 100), alpha=140, width=1.2,
                wob=0.4, seed=40 + k, passes=1, step=4)
+    for (nx, ny) in ((520, 556), (560, 548), (600, 540), (630, 566)):
+        stroke(d, ellipse_poly(nx, ny, 5, 4, n=12) + [ellipse_poly(nx, ny, 5, 4, n=12)[0]],
+               value=(60, 60, 64), alpha=200, width=1.6, wob=0.4, seed=int(nx), passes=1, step=4)
 
     # ---- 스툴 (좌식 받침)
     stool = new("stool", seed=12, reveal=(1.8, 2.7), direction=(1.0, 0.15), blur=0.55, gain=1.08)
     d = stool.d
     A, B, T = 950, 1230, 716
+    solid(stool, [[(A, T), (B, T), (B, T + 26), (A, T + 26)]])
     stroke(d, [(A, T), (B, T)], value=(44, 44, 48), alpha=222, width=3.2, wob=1.8, seed=13)
     stroke(d, [(A, T), (A, T + 26)], value=(58, 58, 62), alpha=185, width=2.2, wob=1.3, seed=14)
     stroke(d, [(B, T - 2), (B, T + 26)], value=(74, 74, 78), alpha=165, width=2.0, wob=1.3, seed=15)
@@ -173,6 +178,8 @@ def build_scene():
     # ---- 다리 (먼 다리 → 가까운 다리) — 좌향
     legs = new("legs", seed=31, reveal=(2.6, 3.4), direction=(1.0, 0.4), blur=0.5, gain=1.14)
     d = legs.d
+    solid(legs, [catmull(OUT_LEG, 8) + list(reversed(catmull(IN_LEG, 8))),
+                 SHOE + [SHOE[0]]])
     stroke(d, catmull(FAR_LEG, 8), value=(126, 126, 130), alpha=140, width=2.1, wob=1.5,
            seed=32, passes=1)
     stroke(d, SHOE + [SHOE[0]], value=(46, 46, 50), alpha=220, width=3.0, wob=1.3, seed=41)
@@ -181,7 +188,7 @@ def build_scene():
     stroke(d, catmull(OUT_LEG, 8), value=(42, 42, 46), alpha=222, width=3.2, wob=1.6, seed=34)
     stroke(d, catmull(IN_LEG, 8), value=(76, 76, 80), alpha=170, width=2.0, wob=1.3, seed=35, passes=1)
     trouser = catmull(OUT_LEG, 8) + list(reversed(catmull(IN_LEG, 8)))
-    hatch(d, [trouser], angle=78, spacing=8, value=(118, 118, 122), alpha=95, seed=39,
+    hatch(d, [trouser], angle=78, spacing=12, value=(130, 130, 134), alpha=55, seed=39,
           dash=(16, 34, 8), width=1.5)
     stroke(d, [(868, 878), (884, 876)], value=(80, 80, 84), alpha=160, width=1.8,
            wob=0.6, seed=36, passes=1, step=4)
@@ -192,14 +199,13 @@ def build_scene():
     # ---- 몸통 (상체)
     torso = new("torso", seed=41, reveal=(3.3, 4.2), direction=(0.15, 1.0), blur=0.5, gain=1.16)
     d = torso.d
+    solid(torso, [BACK + list(reversed(CHEST))])
     stroke(d, catmull(BACK, 12), value=(40, 40, 44), alpha=218, width=3.0, wob=1.9, seed=42)
     stroke(d, catmull(CHEST, 10), value=(58, 58, 62), alpha=190, width=2.3, wob=1.7, seed=43)
     stroke(d, catmull([(1022, 468), (1046, 462), (1066, 476), (1078, 494)], 8),
            value=(48, 48, 52), alpha=205, width=2.3, wob=1.4, seed=44)
-    hatch(d, [BACK + list(reversed(CHEST))], angle=-40, spacing=8,
-          value=(120, 120, 124), alpha=100, seed=46, dash=(16, 34, 8), width=1.5)
-    hatch(d, [BACK + list(reversed(CHEST))], angle=34, spacing=13,
-          value=(132, 132, 136), alpha=70, seed=47, dash=(14, 30, 10), width=1.3)
+    hatch(d, [BACK + list(reversed(CHEST))], angle=-40, spacing=12,
+          value=(132, 132, 136), alpha=55, seed=46, dash=(16, 34, 8), width=1.5)
     stroke(d, catmull(_dy([(1064, 512), (1090, 566), (1120, 626), (1148, 676)]), 6),
            value=(112, 112, 116), alpha=110, width=1.6, wob=1.1, seed=91, passes=1)
 
@@ -207,7 +213,10 @@ def build_scene():
     head = new("head", seed=51, reveal=(4.0, 4.8), direction=(0.25, 1.0), blur=0.45, gain=1.16)
     d = head.d
     HP = lambda pts: rot_pts(_dy(pts), HEAD_C, HEAD_TILT)
+    solid(head, [HAIR, ellipse_poly(972, 394, 38, 50, n=24, rot=-0.2), NECK_POLY])
     stroke(d, catmull(FACE, 9), value=(40, 40, 44), alpha=225, width=3.0, wob=1.2, seed=54)
+    stroke(d, [NECK_POLY[0], NECK_POLY[3]], value=(54, 54, 58), alpha=195, width=2.2, wob=1.0, seed=55)
+    stroke(d, [NECK_POLY[1], NECK_POLY[2]], value=(54, 54, 58), alpha=195, width=2.2, wob=1.0, seed=56)
     fill_ink(d, [HAIR], angle=72, value=(58, 58, 62), alpha=120, seed=61, spacing=3.0, width=2.4)
     fill_ink(d, [HAIR], angle=12, value=(72, 72, 76), alpha=55, seed=62, spacing=4.4, width=2.0)
     for (pts, sd) in (([(986, 318), (1002, 332), (1014, 352), (1020, 376)], 66),
@@ -240,9 +249,11 @@ def build_scene():
     BODY = gpts(BODY)
     NECK = gpts([(-11, -185), (-9, -466), (9, -466), (11, -185)])
     HEADSTOCK = gpts([(-9, -466), (-17, -528), (-12, -548), (12, -548), (17, -528), (9, -466)])
+    # 몸통·넥·헤드스톡을 실루엣으로 채워 몸통 선이 기타를 뚫고 보이지 않게 한다.
+    solid(guitar, [BODY, NECK, HEADSTOCK])
     # 몸통: 옅은 단색 + 나뭇결 해칭
     fill_ink(d, [BODY], angle=38, value=(196, 196, 200), alpha=70, seed=102, spacing=3.6, width=2.0)
-    hatch(d, [BODY], angle=38, spacing=11, value=(132, 132, 136), alpha=72, seed=103,
+    hatch(d, [BODY], angle=38, spacing=14, value=(140, 140, 144), alpha=50, seed=103,
           dash=(18, 44, 12), width=1.3)
     stroke(d, BODY + [BODY[0]], value=(38, 38, 42), alpha=228, width=3.2, wob=1.4, seed=104)
     # 넥
@@ -279,19 +290,21 @@ def build_scene():
     L_UP = [(952, 468), (996, 520), (1002, 574), (988, 602)]
     L_UP_IN = [(916, 486), (954, 536), (956, 588), (942, 608)]
     sleeve_l = catmull(L_UP, 8) + list(reversed(catmull(L_UP_IN, 8)))
-    hatch(d, [sleeve_l], angle=-58, spacing=8, value=(126, 126, 130), alpha=78, seed=74,
+    solid(arm_l, [sleeve_l])
+    hatch(d, [sleeve_l], angle=-58, spacing=11, value=(132, 132, 136), alpha=55, seed=74,
           dash=(14, 32, 8), width=1.4)
     stroke(d, catmull(L_UP, 8), value=(44, 44, 48), alpha=215, width=2.8, wob=1.5, seed=72)
     stroke(d, catmull(L_UP_IN, 8), value=(78, 78, 82), alpha=160, width=1.9, wob=1.3, seed=73, passes=1)
     L_FO = [(988, 602), (934, 600), (862, 548), (806, 470)]
     L_FO_IN = [(942, 608), (902, 610), (842, 566), (788, 498)]
     fore_l = catmull(L_FO, 8) + list(reversed(catmull(L_FO_IN, 8)))
-    hatch(d, [fore_l], angle=-20, spacing=8, value=(128, 128, 132), alpha=68, seed=76,
+    # 짚는 손 (넥 위)
+    HAND_L = [(832, 462), (802, 452), (776, 466), (782, 490), (812, 496), (834, 482)]
+    solid(arm_l, [fore_l, HAND_L])
+    hatch(d, [fore_l], angle=-20, spacing=11, value=(134, 134, 138), alpha=50, seed=76,
           dash=(12, 30, 8), width=1.3)
     stroke(d, catmull(L_FO, 8), value=(42, 42, 46), alpha=215, width=2.6, wob=1.4, seed=77)
     stroke(d, catmull(L_FO_IN, 8), value=(84, 84, 88), alpha=150, width=1.8, wob=1.2, seed=78, passes=1)
-    # 짚는 손 (넥 위)
-    HAND_L = [(832, 462), (802, 452), (776, 466), (782, 490), (812, 496), (834, 482)]
     stroke(d, HAND_L + [HAND_L[0]], value=(40, 40, 44), alpha=215, width=2.5, wob=1.0, seed=79)
     hatch(d, [HAND_L], angle=32, spacing=6, value=(104, 104, 108), alpha=85, seed=82,
           dash=(8, 18, 6), width=1.2)
@@ -302,19 +315,21 @@ def build_scene():
     R_UP = [(988, 470), (1046, 536), (1074, 600), (1072, 650)]
     R_UP_IN = [(952, 488), (1012, 550), (1042, 610), (1042, 660)]
     sleeve_r = catmull(R_UP, 8) + list(reversed(catmull(R_UP_IN, 8)))
-    hatch(d, [sleeve_r], angle=-52, spacing=8, value=(126, 126, 130), alpha=78, seed=84,
+    solid(arm_r, [sleeve_r])
+    hatch(d, [sleeve_r], angle=-52, spacing=11, value=(132, 132, 136), alpha=55, seed=84,
           dash=(14, 32, 8), width=1.4)
     stroke(d, catmull(R_UP, 8), value=(44, 44, 48), alpha=215, width=2.8, wob=1.5, seed=85)
     stroke(d, catmull(R_UP_IN, 8), value=(78, 78, 82), alpha=160, width=1.9, wob=1.3, seed=86, passes=1)
     R_FO = [(1072, 650), (1066, 700), (1042, 730), (1012, 736)]
     R_FO_IN = [(1042, 660), (1040, 704), (1018, 730), (994, 730)]
     fore_r = catmull(R_FO, 8) + list(reversed(catmull(R_FO_IN, 8)))
-    hatch(d, [fore_r], angle=-16, spacing=8, value=(128, 128, 132), alpha=68, seed=88,
+    # 스트럼하는 손
+    HAND_R = [(1032, 706), (1010, 694), (984, 700), (980, 722), (1004, 732), (1030, 722)]
+    solid(arm_r, [fore_r, HAND_R])
+    hatch(d, [fore_r], angle=-16, spacing=11, value=(134, 134, 138), alpha=50, seed=88,
           dash=(12, 30, 8), width=1.3)
     stroke(d, catmull(R_FO, 8), value=(42, 42, 46), alpha=215, width=2.6, wob=1.4, seed=89)
     stroke(d, catmull(R_FO_IN, 8), value=(84, 84, 88), alpha=150, width=1.8, wob=1.2, seed=90, passes=1)
-    # 스트럼하는 손
-    HAND_R = [(1032, 706), (1010, 694), (984, 700), (980, 722), (1004, 732), (1030, 722)]
     stroke(d, HAND_R + [HAND_R[0]], value=(40, 40, 44), alpha=215, width=2.5, wob=1.0, seed=91)
     hatch(d, [HAND_R], angle=-30, spacing=6, value=(104, 104, 108), alpha=85, seed=92,
           dash=(8, 18, 6), width=1.2)
