@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_meadow.mp4"
 POSTER_PNG = "meadow_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1400.0, 280.0)
+BUBBLE_C = (1400.0, 260.0)
 BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((836.8, 667.2), 26.0), ((900.8, 623.2), 16.0), ((964.8, 579.2), 10.0)]
+TRAILS = [((713.6, 708.8), 26.0), ((791.6, 657.8), 16.0), ((869.6, 606.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('풀 냄새가 코끝에 닿는다', '구름이 천천히 흘러간다')
@@ -29,4 +29,4 @@ def build_scene():
         family="lie", prop="none", bg="field", arm="lie",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=144, handprop="none",
-        custom='meadow')
+        custom='d_meadow')

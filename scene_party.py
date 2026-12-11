@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_party.mp4"
 POSTER_PNG = "party_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 210.0
-TRAILS = [((746.0, 329.28), 26.0), ((826.0, 323.68), 16.0), ((906.0, 318.08), 10.0)]
+BUBBLE_C = (480.0, 260.0)
+BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
+TRAILS = [((1157.6, 409.6), 26.0), ((1080.6, 392.6), 16.0), ((1003.6, 375.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('탁자 위 잔이 반짝인다', '오늘은 축하하는 날')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="table", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=571, handprop="cup",
-        custom='party')
+        custom='d_party')

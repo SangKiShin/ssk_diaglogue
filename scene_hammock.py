@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_hammock.mp4"
 POSTER_PNG = "hammock_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1400.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((836.8, 632.0), 26.0), ((900.8, 592.0), 16.0), ((964.8, 552.0), 10.0)]
+BUBBLE_C = (1280.0, 220.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((699.2, 536.8), 26.0), ((765.2, 500.8), 16.0), ((831.2, 464.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('해먹이 살랑 흔들린다', '구름이 천천히 지나간다')
@@ -28,5 +28,5 @@ def build_scene():
     return pose_lib.build_scene(
         family="lie", prop="hammock", bg="field", arm="lie",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
-        trails=TRAILS, shift=(0, 40), seed=25, handprop="none",
-        custom=None)
+        trails=TRAILS, shift=(0, 0), seed=25, handprop="none",
+        custom='d_hammock')

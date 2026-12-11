@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (540.0, 320.0)
 BUBBLE_RX, BUBBLE_RY = 460.0, 250.0
-TRAILS = [((1164.8, 334.08), 26.0), ((1093.8, 332.48), 16.0), ((1022.8, 330.88), 10.0)]
+TRAILS = [((680.8, 425.6), 26.0), ((664.8, 413.6), 16.0), ((648.8, 401.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('냄비에서 김이 오른다', '오늘 저녁은 내가 만든다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="table", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=74, handprop="pot",
-        custom='cooking')
+        custom='d_cooking')

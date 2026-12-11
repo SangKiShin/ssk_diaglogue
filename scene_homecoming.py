@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (480.0, 240.0)
 BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
-TRAILS = [((717.6, 324.48), 26.0), ((690.6, 314.88), 16.0), ((663.6, 305.28), 10.0)]
+TRAILS = [((981.6, 442.4), 26.0), ((924.6, 419.4), 16.0), ((867.6, 396.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('익숙한 골목이 반긴다', '집에 돌아왔다')
@@ -29,4 +29,4 @@ def build_scene():
         family="walk", prop="none", bg="city", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=683, handprop="none",
-        custom='homecoming')
+        custom='d_homecoming')

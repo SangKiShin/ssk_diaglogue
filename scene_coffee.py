@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_coffee.mp4"
 POSTER_PNG = "coffee_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((895.6, 454.88), 26.0), ((958.6, 437.28), 16.0), ((1021.6, 419.68), 10.0)]
+BUBBLE_C = (470.0, 240.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((1200.4, 398.4), 26.0), ((1117.4, 380.4), 16.0), ((1034.4, 362.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('커피 한 모금이', '오후를 천천히 만든다')
@@ -28,5 +28,5 @@ def build_scene():
     return pose_lib.build_scene(
         family="sit", prop="table", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
-        trails=TRAILS, shift=(-180, 140), seed=18, handprop="cup",
-        custom=None)
+        trails=TRAILS, shift=(0, 0), seed=18, handprop="cup",
+        custom='d_coffee')

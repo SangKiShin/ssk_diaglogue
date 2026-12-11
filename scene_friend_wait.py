@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_friend_wait.mp4"
 POSTER_PNG = "friend_wait_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (500.0, 230.0)
-BUBBLE_RX, BUBBLE_RY = 400.0, 150.0
-TRAILS = [((1204.0, 323.28), 26.0), ((1124.0, 312.68), 16.0), ((1044.0, 302.08), 10.0)]
+BUBBLE_C = (480.0, 240.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 160.0
+TRAILS = [((1571.2, 426.56), 26.0), ((1447.2, 405.36), 16.0), ((1323.2, 384.15999999999997), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('시계를 힐끗 본다', '곧 올 것이다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="city", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=585, handprop="none",
-        custom='friend_wait')
+        custom='d_friend_wait')

@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (1450.0, 270.0)
 BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((790.0, 328.08), 26.0), ((865.0, 321.48), 16.0), ((940.0, 314.88), 10.0)]
+TRAILS = [((596.4, 490.0), 26.0), ((693.4, 465.0), 16.0), ((790.4000000000001, 440.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('등불이 물 위를 떠간다', '소원이 저 멀리 간다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="water", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=648, handprop="lantern",
-        custom='lantern')
+        custom='d_lantern')

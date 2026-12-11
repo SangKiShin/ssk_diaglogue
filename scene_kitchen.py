@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (500.0, 300.0)
 BUBBLE_RX, BUBBLE_RY = 420.0, 210.0
-TRAILS = [((1028.0, 331.68), 26.0), ((968.0, 328.08), 16.0), ((908.0, 324.48), 10.0)]
+TRAILS = [((1160.0, 423.2), 26.0), ((1085.0, 409.2), 16.0), ((1010.0, 395.2), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('차 향기가 부엌에 퍼진다', '따뜻한 한 잔이면 된다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="table", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=67, handprop="cup",
-        custom='kitchen')
+        custom='d_kitchen')

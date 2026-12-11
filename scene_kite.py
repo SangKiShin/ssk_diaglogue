@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (1450.0, 280.0)
 BUBBLE_RX, BUBBLE_RY = 440.0, 210.0
-TRAILS = [((746.0, 329.28), 26.0), ((826.0, 323.68), 16.0), ((906.0, 318.08), 10.0)]
+TRAILS = [((570.0, 438.4), 26.0), ((670.0, 420.4), 16.0), ((770.0, 402.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('연이 바람을 타고 오른다', '줄을 놓지 않는다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="field", arm="up",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=634, handprop="kite",
-        custom='kite')
+        custom='d_kite')

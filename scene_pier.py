@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_pier.mp4"
 POSTER_PNG = "pier_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (500.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 210.0
-TRAILS = [((1248.0, 331.68), 26.0), ((1163.0, 328.08), 16.0), ((1078.0, 324.48), 10.0)]
+BUBBLE_C = (500.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
+TRAILS = [((1424.0, 536.0), 26.0), ((1319.0, 503.5), 16.0), ((1214.0, 471.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('부두 아래 물이 찰랑인다', '저 멀리 배가 떠간다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="bench", bg="water", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=207, handprop="none",
-        custom='pier')
+        custom='d_pier')

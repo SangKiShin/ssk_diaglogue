@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (540.0, 280.0)
 BUBBLE_RX, BUBBLE_RY = 440.0, 200.0
-TRAILS = [((1076.8, 329.28), 26.0), ((1015.8, 323.68), 16.0), ((954.8, 318.08), 10.0)]
+TRAILS = [((856.8, 456.0), 26.0), ((820.8, 436.0), 16.0), ((784.8, 416.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('키보드 소리가 조용하다', '할 일은 하나씩 해내자')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="desk", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=88, handprop="laptop",
-        custom='desk_home')
+        custom='d_desk_home')

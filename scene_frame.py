@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_frame.mp4"
 POSTER_PNG = "frame_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((834.0, 331.68), 26.0), ((904.0, 328.08), 16.0), ((974.0, 324.48), 10.0)]
+BUBBLE_C = (1450.0, 280.0)
+BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
+TRAILS = [((790.0, 427.84), 26.0), ((865.0, 411.04), 16.0), ((940.0, 394.24), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('액자 속 모두가 웃는다', '가족은 늘 그 자리다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=606, handprop="frame",
-        custom='frame')
+        custom='d_frame')

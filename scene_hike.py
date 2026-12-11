@@ -13,8 +13,8 @@ POSTER_PNG = "hike_poster.png"
 POSTER_T = 12.2
 
 BUBBLE_C = (480.0, 260.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((805.6, 326.88), 26.0), ((768.6, 319.28), 16.0), ((731.6, 311.68), 10.0)]
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((1025.6, 409.6), 26.0), ((963.6, 392.6), 16.0), ((901.6, 375.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('한 걸음씩 오르면 된다', '정상까지 조금 남았다')
@@ -29,4 +29,4 @@ def build_scene():
         family="walk", prop="none", bg="field", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=508, handprop="none",
-        custom='hike')
+        custom='d_hike')

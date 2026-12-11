@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_firefly.mp4"
 POSTER_PNG = "firefly_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((754.8, 596.8), 26.0), ((833.8, 560.8), 16.0), ((912.8, 524.8), 10.0)]
+BUBBLE_C = (1400.0, 230.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 180.0
+TRAILS = [((776.96, 504.56), 26.0), ((847.76, 473.36), 16.0), ((918.56, 442.15999999999997), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('반딧불이 깜빡인다', '작은 빛들이 춤춘다')
@@ -29,4 +29,4 @@ def build_scene():
         family="lie", prop="none", bg="night", arm="lie",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=396, handprop="none",
-        custom='firefly')
+        custom='d_firefly')

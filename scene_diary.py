@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_diary.mp4"
 POSTER_PNG = "diary_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (540.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 460.0, 250.0
-TRAILS = [((1164.8, 331.68), 26.0), ((1093.8, 328.08), 16.0), ((1022.8, 324.48), 10.0)]
+BUBBLE_C = (540.0, 280.0)
+BUBBLE_RX, BUBBLE_RY = 460.0, 230.0
+TRAILS = [((751.2, 500.0), 26.0), ((727.2, 475.0), 16.0), ((703.2, 450.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('오늘 하루를 적어 둔다', '내일은 또 다른 하루')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="bed", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=123, handprop="diary",
-        custom='diary')
+        custom='d_diary')

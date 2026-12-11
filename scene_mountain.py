@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_mountain.mp4"
 POSTER_PNG = "mountain_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (500.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 210.0
-TRAILS = [((1116.0, 329.28), 26.0), ((1046.0, 323.68), 16.0), ((976.0, 318.08), 10.0)]
+BUBBLE_C = (480.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
+TRAILS = [((1263.2, 544.8), 26.0), ((1174.2, 511.3), 16.0), ((1085.2, 477.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('능선이 겹겹이 이어진다', '올라오길 잘했다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="rock", bg="field", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=130, handprop="none",
-        custom='mountain')
+        custom='d_mountain')

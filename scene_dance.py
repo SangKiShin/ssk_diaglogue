@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (1480.0, 260.0)
 BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
-TRAILS = [((1057.6, 326.88), 26.0), ((1105.6, 319.28), 16.0), ((1153.6, 311.68), 10.0)]
+TRAILS = [((881.6, 400.8), 26.0), ((949.6, 384.8), 16.0), ((1017.6, 368.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('음악에 몸을 맡긴다', '발이 먼저 움직인다')
@@ -29,4 +29,4 @@ def build_scene():
         family="walk", prop="none", bg="room", arm="up",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=445, handprop="none",
-        custom='dance')
+        custom='d_dance')

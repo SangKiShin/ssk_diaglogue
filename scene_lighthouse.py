@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (900.0, 240.0)
 BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
-TRAILS = [((1296.0, 324.48), 26.0), ((1251.0, 314.88), 16.0), ((1206.0, 305.28), 10.0)]
+TRAILS = [((548.0, 438.0), 26.0), ((588.0, 415.5), 16.0), ((628.0, 393.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('등대 빛이 바다를 비춘다', '길은 늘 저기에 있다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="lighthouse", bg="water", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=249, handprop="none",
-        custom='lighthouse')
+        custom='d_lighthouse')

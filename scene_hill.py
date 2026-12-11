@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_hill.mp4"
 POSTER_PNG = "hill_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (500.0, 260.0)
+BUBBLE_C = (500.0, 250.0)
 BUBBLE_RX, BUBBLE_RY = 420.0, 200.0
-TRAILS = [((940.0, 326.88), 26.0), ((890.0, 319.28), 16.0), ((840.0, 311.68), 10.0)]
+TRAILS = [((1230.4, 399.6), 26.0), ((1147.4, 382.6), 16.0), ((1064.4, 365.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('바람이 머리카락을 흔든다', '저 멀리까지 보인다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="field", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=165, handprop="none",
-        custom='hill')
+        custom='d_hill')

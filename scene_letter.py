@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_letter.mp4"
 POSTER_PNG = "letter_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((834.0, 331.68), 26.0), ((904.0, 328.08), 16.0), ((974.0, 324.48), 10.0)]
+BUBBLE_C = (1450.0, 280.0)
+BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
+TRAILS = [((737.2, 447.2), 26.0), ((818.2, 428.2), 16.0), ((899.2, 409.2), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('편지지가 바스락거린다', '글씨가 마음을 전한다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="chair", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=557, handprop="letter",
-        custom='letter')
+        custom='d_letter')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_gift.mp4"
 POSTER_PNG = "gift_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (500.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((1204.0, 329.28), 26.0), ((1124.0, 323.68), 16.0), ((1044.0, 318.08), 10.0)]
+BUBBLE_C = (480.0, 270.0)
+BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
+TRAILS = [((1184.0, 426.64), 26.0), ((1104.0, 408.84), 16.0), ((1024.0, 391.04), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('상자 안에 뭐가 들었을까', '주는 마음이 더 크다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=564, handprop="gift",
-        custom='gift')
+        custom='d_gift')

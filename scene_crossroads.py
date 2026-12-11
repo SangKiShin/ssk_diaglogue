@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (480.0, 250.0)
 BUBBLE_RX, BUBBLE_RY = 420.0, 200.0
-TRAILS = [((849.6, 325.68), 26.0), ((807.6, 317.08), 16.0), ((765.6, 308.48), 10.0)]
+TRAILS = [((937.6, 443.6), 26.0), ((885.6, 421.6), 16.0), ((833.6, 399.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('길이 두 갈래로 나뉜다', '어느 쪽으로 갈까')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="field", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=676, handprop="none",
-        custom='crossroads')
+        custom='d_crossroads')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_piano.mp4"
 POSTER_PNG = "piano_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1530.0, 270.0)
-BUBBLE_RX, BUBBLE_RY = 360.0, 185.0
-TRAILS = [((1063.6, 328.08), 26.0), ((1116.6, 321.48), 16.0), ((1169.6, 314.88), 10.0)]
+BUBBLE_C = (1450.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 380.0, 180.0
+TRAILS = [((842.8, 452.4), 26.0), ((911.8, 429.4), 16.0), ((980.8, 406.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('건반 위로 손이 흐른다', '멜로디가 방을 채운다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="piano", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=410, handprop="none",
-        custom='piano')
+        custom='d_piano')

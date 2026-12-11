@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_craft.mp4"
 POSTER_PNG = "craft_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1400.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 420.0, 180.0
-TRAILS = [((872.0, 329.28), 26.0), ((932.0, 323.68), 16.0), ((992.0, 318.08), 10.0)]
+BUBBLE_C = (1450.0, 260.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 180.0
+TRAILS = [((790.0, 436.0), 26.0), ((865.0, 416.0), 16.0), ((940.0, 396.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('손끝에서 흙이 모양을 갖춰', '천천히 빚는 맛이 있다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="table", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=459, handprop="pot",
-        custom='craft')
+        custom='d_craft')

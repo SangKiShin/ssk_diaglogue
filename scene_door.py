@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (430.0, 230.0)
 BUBBLE_RX, BUBBLE_RY = 380.0, 170.0
-TRAILS = [((931.6, 323.28), 26.0), ((874.6, 312.68), 16.0), ((817.6, 302.08), 10.0)]
+TRAILS = [((887.6, 441.2), 26.0), ((835.6, 417.2), 16.0), ((783.6, 393.2), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('문이 활짝 열렸다', '저 너머로 나가 보자')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="door", bg="room", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=669, handprop="none",
-        custom='door')
+        custom='d_door')

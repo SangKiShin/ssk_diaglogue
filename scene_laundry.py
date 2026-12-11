@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (450.0, 200.0)
 BUBBLE_RX, BUBBLE_RY = 380.0, 150.0
-TRAILS = [((934.0, 319.68), 26.0), ((879.0, 306.08), 16.0), ((824.0, 292.48), 10.0)]
+TRAILS = [((1066.0, 437.6), 26.0), ((996.0, 410.6), 16.0), ((926.0, 383.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('빨래가 바람에 펄럭인다', '햇살 냄새가 난다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="laundry", bg="field", arm="up",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=102, handprop="none",
-        custom='laundry')
+        custom='d_laundry')

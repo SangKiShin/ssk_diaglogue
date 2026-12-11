@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_market.mp4"
 POSTER_PNG = "market_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1420.0, 190.0)
-BUBBLE_RX, BUBBLE_RY = 400.0, 170.0
-TRAILS = [((1208.8, 318.48), 26.0), ((1232.8, 303.88), 16.0), ((1256.8, 289.28), 10.0)]
+BUBBLE_C = (520.0, 240.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((1206.4, 433.6), 26.0), ((1128.4, 411.6), 16.0), ((1050.4, 389.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('시장이 소리와 냄새로 가득', '오늘 장은 뭘 살까')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="city", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=319, handprop="none",
-        custom='market')
+        custom='d_market')

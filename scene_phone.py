@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_phone.mp4"
 POSTER_PNG = "phone_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1420.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 420.0, 200.0
-TRAILS = [((786.4, 329.28), 26.0), ((858.4, 323.68), 16.0), ((930.4, 318.08), 10.0)]
+BUBBLE_C = (1450.0, 270.0)
+BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
+TRAILS = [((772.4, 430.16), 26.0), ((849.4, 411.96), 16.0), ((926.4, 393.76), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('전화 너머 목소리가 들려', '오랜만이라는 말이 반갑다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=550, handprop="phone",
-        custom='phone')
+        custom='d_phone')

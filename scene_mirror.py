@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_mirror.mp4"
 POSTER_PNG = "mirror_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((922.0, 331.68), 26.0), ((982.0, 328.08), 16.0), ((1042.0, 324.48), 10.0)]
+BUBBLE_C = (500.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 440.0, 180.0
+TRAILS = [((676.0, 443.6), 26.0), ((656.0, 421.6), 16.0), ((636.0, 399.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('거울 속 내가 웃는다', '오늘도 괜찮아 보인다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="room", arm="up",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=116, handprop="none",
-        custom='mirror')
+        custom='d_mirror')

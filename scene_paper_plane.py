@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (1450.0, 260.0)
 BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((922.0, 326.88), 26.0), ((982.0, 319.28), 16.0), ((1042.0, 311.68), 10.0)]
+TRAILS = [((543.6, 444.8), 26.0), ((646.6, 423.8), 16.0), ((749.6, 402.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('종이비행기가 날아간다', '멀리멀리 날아가라')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="field", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=641, handprop="paper_plane",
-        custom='paper_plane')
+        custom='d_paper_plane')

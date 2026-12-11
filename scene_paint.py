@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_paint.mp4"
 POSTER_PNG = "paint_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (420.0, 240.0)
+BUBBLE_C = (450.0, 240.0)
 BUBBLE_RX, BUBBLE_RY = 380.0, 170.0
-TRAILS = [((1106.4, 324.48), 26.0), ((1028.4, 314.88), 16.0), ((950.4, 305.28), 10.0)]
+TRAILS = [((1198.0, 416.0), 26.0), ((1113.0, 396.0), 16.0), ((1028.0, 376.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('붓이 캔버스 위를 간다', '색이 하나씩 채워진다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="easel", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=424, handprop="none",
-        custom='paint')
+        custom='d_paint')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_lake.mp4"
 POSTER_PNG = "lake_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 210.0
-TRAILS = [((816.4, 394.4), 26.0), ((888.4, 381.4), 16.0), ((960.4, 368.4), 10.0)]
+BUBBLE_C = (1450.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
+TRAILS = [((719.6, 443.6), 26.0), ((802.6, 421.6), 16.0), ((885.6, 399.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('돌이 물결을 만든다', '파문이 멀리 퍼진다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit_knee", prop="none", bg="water", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=256, handprop="none",
-        custom='lake')
+        custom='d_lake')

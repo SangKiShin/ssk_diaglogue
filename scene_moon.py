@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_moon.mp4"
 POSTER_PNG = "moon_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 210.0
-TRAILS = [((922.0, 331.68), 26.0), ((982.0, 328.08), 16.0), ((1042.0, 324.48), 10.0)]
+BUBBLE_C = (1420.0, 230.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 180.0
+TRAILS = [((962.4, 439.44), 26.0), ((1014.4, 415.64), 16.0), ((1066.4, 391.84000000000003), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('달빛이 길을 비춘다', '밤은 생각보다 밝다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="night", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=389, handprop="none",
-        custom='moon')
+        custom='d_moon')

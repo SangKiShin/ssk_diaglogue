@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_goodbye.mp4"
 POSTER_PNG = "goodbye_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (500.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((1204.0, 329.28), 26.0), ((1124.0, 323.68), 16.0), ((1044.0, 318.08), 10.0)]
+BUBBLE_C = (1450.0, 235.0)
+BUBBLE_RX, BUBBLE_RY = 420.0, 160.0
+TRAILS = [((719.6, 425.96), 26.0), ((802.6, 404.26), 16.0), ((885.6, 382.56), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('손을 흔들며 배웅한다', '잘 가, 또 보자')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="city", arm="up",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=592, handprop="none",
-        custom='goodbye')
+        custom='d_goodbye')

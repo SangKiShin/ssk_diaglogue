@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_garden_work.mp4"
 POSTER_PNG = "garden_work_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1480.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
-TRAILS = [((925.6, 329.28), 26.0), ((988.6, 323.68), 16.0), ((1051.6, 318.08), 10.0)]
+BUBBLE_C = (1480.0, 260.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((793.6, 409.6), 26.0), ((871.6, 392.6), 16.0), ((949.6, 375.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('삽이 땅을 파고든다', '땀방울이 떨어진다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="plant", bg="field", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=473, handprop="none",
-        custom='garden_work')
+        custom='d_garden_work')

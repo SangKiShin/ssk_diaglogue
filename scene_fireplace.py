@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_fireplace.mp4"
 POSTER_PNG = "fireplace_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (540.0, 320.0)
-BUBBLE_RX, BUBBLE_RY = 460.0, 250.0
-TRAILS = [((1173.6, 457.28), 26.0), ((1101.6, 441.68), 16.0), ((1029.6, 426.08), 10.0)]
+BUBBLE_C = (760.0, 220.0)
+BUBBLE_RX, BUBBLE_RY = 380.0, 190.0
+TRAILS = [((1217.6, 404.8), 26.0), ((1165.6, 383.8), 16.0), ((1113.6, 362.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('불꽃이 조용히 타오른다', '몸이 먼저 따뜻해진다')
@@ -28,5 +28,5 @@ def build_scene():
     return pose_lib.build_scene(
         family="sit", prop="fireplace", bg="room", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
-        trails=TRAILS, shift=(260, 140), seed=32, handprop="none",
-        custom=None)
+        trails=TRAILS, shift=(0, 0), seed=32, handprop="none",
+        custom='d_fireplace')

@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (1400.0, 280.0)
 BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((748.8, 596.8), 26.0), ((822.8, 560.8), 16.0), ((896.8, 524.8), 10.0)]
+TRAILS = [((713.6, 671.6), 26.0), ((791.6, 627.1), 16.0), ((869.6, 582.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('눈꺼풀이 무거워진다', '잠깐만 눈을 붙인다')
@@ -29,4 +29,4 @@ def build_scene():
         family="lie", prop="sofa", bg="room", arm="lie",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=529, handprop="none",
-        custom='nap')
+        custom='d_nap')

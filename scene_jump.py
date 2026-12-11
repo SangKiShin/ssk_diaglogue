@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_jump.mp4"
 POSTER_PNG = "jump_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1400.0, 260.0)
-BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
-TRAILS = [((1048.0, 221.28), 26.0), ((1088.0, 225.68), 16.0), ((1128.0, 230.08), 10.0)]
+BUBBLE_C = (480.0, 240.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 180.0
+TRAILS = [((893.6, 354.4), 26.0), ((846.6, 341.4), 16.0), ((799.6, 328.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('두 발이 땅을 떠난다', '하늘에 닿을 것 같다')
@@ -29,4 +29,4 @@ def build_scene():
         family="walk", prop="none", bg="field", arm="up",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=543, handprop="none",
-        custom='jump')
+        custom='d_jump')

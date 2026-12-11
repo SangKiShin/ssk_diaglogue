@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_fishing.mp4"
 POSTER_PNG = "fishing_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 210.0
-TRAILS = [((860.4, 394.4), 26.0), ((927.4, 381.4), 16.0), ((994.4, 368.4), 10.0)]
+BUBBLE_C = (1450.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
+TRAILS = [((517.2, 571.2), 26.0), ((623.2, 534.7), 16.0), ((729.2, 498.2), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('낚싯줄이 물에 잠긴다', '기다림도 낚시의 일부다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit_knee", prop="none", bg="water", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=221, handprop="fishing",
-        custom='fishing')
+        custom='d_fishing')
