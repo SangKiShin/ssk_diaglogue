@@ -13,14 +13,14 @@ txt의 비어있지 않은 줄 1줄 = 문장 1개 = 구간 1개. 각 문장에 1
   python3 make_monologue.py sample_dialogue.txt stills             # 문장별 스틸 PNG
   python3 make_monologue.py --list                                 # 씬 목록
   python3 make_monologue.py sample_dialogue.txt --scenes bench,reading,window
-  python3 make_monologue.py sample_dialogue.txt --intro fast       # 첫 구간만 전체 인트로,
-                                                                  # 이후 구간은 씬 그려짐 4배 빠르게
-  python3 make_monologue.py sample_dialogue.txt --intro skip       # 이후 구간은 리빌 없이 바로 시작
+  python3 make_monologue.py sample_dialogue.txt --intro fast       # 모든 구간 씬 그려짐 20배 빠르게
+  python3 make_monologue.py sample_dialogue.txt --intro skip       # 모든 구간 리빌 없이 바로 시작
 
 인트로(--intro): 각 구간은 씬이 그려지는 인트로(약 6초) 뒤에 말풍선이
-뜬다. 첫 구간은 영상의 시작이라 전체 인트로를 그대로 두고, 두 번째
-구간부터 적용한다. full(기본)=그대로, fast=리빌 4배 빠름(약 2초),
-skip=리빌 없이 씬이 다 그려진 상태로 시작(약 0.5초).
+뜬다. 선택한 모드는 첫 구간을 포함해 모든 구간에 적용한다.
+full(기본)=그대로, fast=리빌 20배 빠름(인트로 약 0.8초, full보다
+구간당 약 1초 단축), skip=리빌 없이 씬이 다 그려진 상태로 시작(약 0.5초).
+머무는 시간(hold)은 건드리지 않는다. 글자를 읽을 시간이 필요하다.
 """
 import argparse
 import os
@@ -69,7 +69,7 @@ def assign_scenes(lines, pool, seed):
 
 
 # 인트로 모드 → 리빌 배율. 첫 구간은 항상 full(1.0), 이후 구간에만 적용.
-INTRO_SCALES = {"full": 1.0, "fast": 0.25, "skip": 0.0}
+INTRO_SCALES = {"full": 1.0, "fast": 0.05, "skip": 0.0}
 
 
 def write_plan(path, lines, scenes, seed, hold, cps, durs=None, total=None, intro="full"):
@@ -195,7 +195,7 @@ def main():
         return
 
     # 문장마다 DialogueScene 1개를 만들고 구간 mp4로 렌더한다.
-    # 첫 구간은 전체 인트로, 이후 구간은 --intro 배율을 적용한다.
+    # --intro 배율은 첫 구간을 포함해 모든 구간에 적용한다.
     rest_scale = INTRO_SCALES[args.intro]
     durs = []
     seg_paths = []
@@ -203,7 +203,7 @@ def main():
     try:
         for i, (sid, s) in enumerate(zip(assigned, lines)):
             scene = eng.load_scene(sid)
-            scale = 1.0 if i == 0 else rest_scale
+            scale = rest_scale
             sc = DialogueScene(scene, [s], hold=args.hold, cps=args.cps,
                                reveal_scale=scale)
             durs.append(sc.dur)
@@ -258,7 +258,7 @@ def main():
                durs=durs, total=total, intro=args.intro)
     # 마지막 구간 포스터 1장 (마지막 구간과 같은 인트로 배율로)
     scene = eng.load_scene(assigned[-1])
-    last_scale = 1.0 if len(lines) == 1 else rest_scale
+    last_scale = rest_scale
     sc = DialogueScene(scene, [lines[-1]], hold=args.hold, cps=args.cps,
                        reveal_scale=last_scale)
     poster_t = min(sc.segs[0]["t_type1"] + min(0.7, args.hold * 0.5), sc.dur - 1.0)
