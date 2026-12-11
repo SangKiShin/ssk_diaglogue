@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_street.mp4"
 POSTER_PNG = "street_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (480.0, 260.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 190.0
-TRAILS = [((1008.0, 326.88), 26.0), ((948.0, 319.28), 16.0), ((888.0, 311.68), 10.0)]
+BUBBLE_C = (520.0, 240.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((1162.4, 426.56), 26.0), ((1089.4, 405.36), 16.0), ((1016.4, 384.15999999999997), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('신호가 바뀌기를 기다린다', '거리에는 사람들이 흐른다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="city", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=291, handprop="none",
-        custom='street')
+        custom='d_street')

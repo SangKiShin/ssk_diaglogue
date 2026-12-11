@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_reunion.mp4"
 POSTER_PNG = "reunion_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (500.0, 250.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 170.0
-TRAILS = [((1204.0, 325.68), 26.0), ((1124.0, 317.08), 16.0), ((1044.0, 308.48), 10.0)]
+BUBBLE_C = (1480.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 170.0
+TRAILS = [((1054.96, 414.56), 26.0), ((1103.26, 395.86), 16.0), ((1151.56, 377.15999999999997), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('게이트에서 사람이 쏟아져', '저기, 저 사람이다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="city", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=599, handprop="none",
-        custom='reunion')
+        custom='d_reunion')

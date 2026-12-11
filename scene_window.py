@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_window.mp4"
 POSTER_PNG = "window_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (540.0, 320.0)
-BUBBLE_RX, BUBBLE_RY = 460.0, 250.0
-TRAILS = [((1173.6, 457.28), 26.0), ((1101.6, 441.68), 16.0), ((1029.6, 426.08), 10.0)]
+BUBBLE_C = (470.0, 240.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((1182.8, 407.2), 26.0), ((1101.8, 388.2), 16.0), ((1020.8, 369.2), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('빗방울이 창을 흐른다', '오늘은 서두르지 않는다')
@@ -28,5 +28,5 @@ def build_scene():
     return pose_lib.build_scene(
         family="sit", prop="chair", bg="window", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
-        trails=TRAILS, shift=(260, 140), seed=11, handprop="none",
-        custom=None)
+        trails=TRAILS, shift=(0, 0), seed=11, handprop="none",
+        custom='d_window')

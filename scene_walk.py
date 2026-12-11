@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_walk.mp4"
 POSTER_PNG = "walk_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (480.0, 270.0)
-BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
-TRAILS = [((1140.0, 328.08), 26.0), ((1065.0, 321.48), 16.0), ((990.0, 314.88), 10.0)]
+BUBBLE_C = (1420.0, 245.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((1015.2, 438.6), 26.0), ((1061.2, 416.6), 16.0), ((1107.2, 394.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('골목길이 조용하다', '걷다 보면 생각이 정리돼')
@@ -29,4 +29,4 @@ def build_scene():
         family="walk", prop="none", bg="city", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=305, handprop="none",
-        custom='walk')
+        custom='d_walk')

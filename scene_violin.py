@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_violin.mp4"
 POSTER_PNG = "violin_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1480.0, 290.0)
-BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
-TRAILS = [((969.6, 330.48), 26.0), ((1027.6, 325.88), 16.0), ((1085.6, 321.28), 10.0)]
+BUBBLE_C = (480.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 380.0, 180.0
+TRAILS = [((1157.6, 408.4), 26.0), ((1080.6, 390.4), 16.0), ((1003.6, 372.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('활이 현을 스친다', '소리가 가슴에 닿는다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="none", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=417, handprop="violin",
-        custom='violin')
+        custom='d_violin')

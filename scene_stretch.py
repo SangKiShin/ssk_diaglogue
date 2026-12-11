@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_stretch.mp4"
 POSTER_PNG = "stretch_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((878.0, 331.68), 26.0), ((943.0, 328.08), 16.0), ((1008.0, 324.48), 10.0)]
+BUBBLE_C = (1450.0, 270.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((930.8, 437.2), 26.0), ((989.8, 418.2), 16.0), ((1048.8, 399.2), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('몸을 쭉 늘인다', '뻐근함이 풀린다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="bench", bg="field", arm="up",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=501, handprop="none",
-        custom='stretch')
+        custom='d_stretch')

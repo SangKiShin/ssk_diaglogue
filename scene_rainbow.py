@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_rainbow.mp4"
 POSTER_PNG = "rainbow_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1400.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 420.0, 200.0
-TRAILS = [((1004.0, 331.68), 26.0), ((1049.0, 328.08), 16.0), ((1094.0, 324.48), 10.0)]
+BUBBLE_C = (430.0, 210.0)
+BUBBLE_RX, BUBBLE_RY = 360.0, 170.0
+TRAILS = [((597.2, 437.04), 26.0), ((578.2, 411.24), 16.0), ((559.2, 385.44), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('무지개가 하늘에 걸렸다', '비 온 뒤에는 꼭 무지개')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="field", arm="up",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=382, handprop="none",
-        custom='rainbow')
+        custom='d_rainbow')

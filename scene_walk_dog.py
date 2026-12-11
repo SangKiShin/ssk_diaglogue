@@ -13,8 +13,8 @@ POSTER_PNG = "walk_dog_poster.png"
 POSTER_T = 12.2
 
 BUBBLE_C = (480.0, 260.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((1069.6, 326.88), 26.0), ((1002.6, 319.28), 16.0), ((935.6, 311.68), 10.0)]
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((937.6, 409.6), 26.0), ((885.6, 392.6), 16.0), ((833.6, 375.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('개가 앞서서 달린다', '산책길이 즐겁다')
@@ -29,4 +29,4 @@ def build_scene():
         family="walk", prop="dog", bg="field", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=536, handprop="none",
-        custom='walk_dog')
+        custom='d_walk_dog')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_puddle.mp4"
 POSTER_PNG = "puddle_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 210.0
-TRAILS = [((922.0, 329.28), 26.0), ((982.0, 323.68), 16.0), ((1042.0, 318.08), 10.0)]
+BUBBLE_C = (1450.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
+TRAILS = [((922.0, 443.6), 26.0), ((982.0, 421.6), 16.0), ((1042.0, 399.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('웅덩이에 하늘이 담겼다', '작은 하늘이 반짝인다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="water", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=242, handprop="none",
-        custom='puddle')
+        custom='d_puddle')

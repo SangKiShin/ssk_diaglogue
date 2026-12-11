@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_subway.mp4"
 POSTER_PNG = "subway_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((790.0, 331.68), 26.0), ((865.0, 328.08), 16.0), ((940.0, 324.48), 10.0)]
+BUBBLE_C = (1420.0, 235.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((724.8, 432.12), 26.0), ((803.8, 409.72), 16.0), ((882.8, 387.32), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('전철이 터널을 지난다', '창밖은 어둡고 조용하다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="bench", bg="room", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=270, handprop="none",
-        custom='subway')
+        custom='d_subway')

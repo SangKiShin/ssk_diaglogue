@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_running.mp4"
 POSTER_PNG = "running_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (480.0, 260.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((805.6, 326.88), 26.0), ((768.6, 319.28), 16.0), ((731.6, 311.68), 10.0)]
+BUBBLE_C = (480.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((920.0, 443.6), 26.0), ((870.0, 421.6), 16.0), ((820.0, 399.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('숨이 차오른다', '달릴수록 가벼워진다')
@@ -29,4 +29,4 @@ def build_scene():
         family="walk", prop="none", bg="field", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=480, handprop="none",
-        custom='running')
+        custom='d_running')

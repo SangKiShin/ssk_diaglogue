@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_summer_shade.mp4"
 POSTER_PNG = "summer_shade_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 340.0)
-BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
-TRAILS = [((834.0, 336.48), 26.0), ((904.0, 336.88), 16.0), ((974.0, 337.28), 10.0)]
+BUBBLE_C = (500.0, 230.0)
+BUBBLE_RX, BUBBLE_RY = 380.0, 180.0
+TRAILS = [((1160.0, 469.36), 26.0), ((1085.0, 442.15999999999997), 16.0), ((1010.0, 414.96), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('부채 바람이 시원하다', '여름 오후는 느리다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="chair", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=347, handprop="none",
-        custom='summer_shade')
+        custom='d_summer_shade')

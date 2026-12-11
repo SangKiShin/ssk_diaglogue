@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_station.mp4"
 POSTER_PNG = "station_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (420.0, 220.0)
-BUBBLE_RX, BUBBLE_RY = 380.0, 160.0
-TRAILS = [((710.4, 322.08), 26.0), ((677.4, 310.48), 16.0), ((644.4, 298.88), 10.0)]
+BUBBLE_C = (1420.0, 245.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((795.2, 433.32), 26.0), ((866.2, 411.92), 16.0), ((937.2, 390.52), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('기차 소리가 멀리 들린다', '곧 떠날 시간이다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="bench", bg="room", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=284, handprop="none",
-        custom='station')
+        custom='d_station')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_winter_coat.mp4"
 POSTER_PNG = "winter_coat_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 210.0
-TRAILS = [((878.0, 331.68), 26.0), ((943.0, 328.08), 16.0), ((1008.0, 324.48), 10.0)]
+BUBBLE_C = (1420.0, 230.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 180.0
+TRAILS = [((628.0, 451.76), 26.0), ((718.0, 426.56), 16.0), ((808.0, 401.36), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('눈이 코트 위에 쌓인다', '추워도 마음은 따뜻하다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="bench", bg="field", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=361, handprop="none",
-        custom='winter_coat')
+        custom='d_winter_coat')

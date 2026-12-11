@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (1400.0, 280.0)
 BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((924.8, 649.6), 26.0), ((978.8, 607.6), 16.0), ((1032.8, 565.6), 10.0)]
+TRAILS = [((564.0, 702.4), 26.0), ((659.0, 654.4), 16.0), ((754.0, 606.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('별똥별이 떨어진다', '소원을 빌어 본다')
@@ -29,4 +29,4 @@ def build_scene():
         family="lie", prop="none", bg="night", arm="lie",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=655, handprop="none",
-        custom='shooting_star')
+        custom='d_shooting_star')

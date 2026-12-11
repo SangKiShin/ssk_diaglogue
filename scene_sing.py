@@ -13,8 +13,8 @@ POSTER_PNG = "sing_poster.png"
 POSTER_T = 12.2
 
 BUBBLE_C = (480.0, 260.0)
-BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
-TRAILS = [((1069.6, 326.88), 26.0), ((1002.6, 319.28), 16.0), ((935.6, 311.68), 10.0)]
+BUBBLE_RX, BUBBLE_RY = 380.0, 180.0
+TRAILS = [((1157.6, 400.8), 26.0), ((1080.6, 384.8), 16.0), ((1003.6, 368.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('목소리가 방을 채운다', '노래는 마음을 전한다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=452, handprop="mic",
-        custom='sing')
+        custom='d_sing')

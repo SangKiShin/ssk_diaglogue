@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_swim.mp4"
 POSTER_PNG = "swim_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (520.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((1162.4, 331.68), 26.0), ((1089.4, 328.08), 16.0), ((1016.4, 324.48), 10.0)]
+BUBBLE_C = (520.0, 280.0)
+BUBBLE_RX, BUBBLE_RY = 420.0, 200.0
+TRAILS = [((1206.4, 412.0), 26.0), ((1128.4, 397.0), 16.0), ((1050.4, 382.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('물결이 발끝을 간질인다', '물속은 조용하다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="bench", bg="water", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=494, handprop="none",
-        custom='swim')
+        custom='d_swim')

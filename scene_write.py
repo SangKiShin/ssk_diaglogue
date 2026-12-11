@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_write.mp4"
 POSTER_PNG = "write_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 290.0)
-BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
-TRAILS = [((878.0, 330.48), 26.0), ((943.0, 325.88), 16.0), ((1008.0, 321.28), 10.0)]
+BUBBLE_C = (1450.0, 260.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((790.0, 444.8), 26.0), ((865.0, 423.8), 16.0), ((940.0, 402.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('펜 끝에서 문장이 태어나', '쓰다 보면 마음이 보인다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="table", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=431, handprop="notebook",
-        custom='write')
+        custom='d_write')

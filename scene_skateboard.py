@@ -13,8 +13,8 @@ POSTER_PNG = "skateboard_poster.png"
 POSTER_T = 12.2
 
 BUBBLE_C = (480.0, 260.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((937.6, 326.88), 26.0), ((885.6, 319.28), 16.0), ((833.6, 311.68), 10.0)]
+BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
+TRAILS = [((928.8, 418.4), 26.0), ((877.8, 400.4), 16.0), ((826.8, 382.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('바람이 얼굴을 스친다', '균형이 잡히는 순간')
@@ -29,4 +29,4 @@ def build_scene():
         family="walk", prop="none", bg="city", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=515, handprop="none",
-        custom='skateboard')
+        custom='d_skateboard')

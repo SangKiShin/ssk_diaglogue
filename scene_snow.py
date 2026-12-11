@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_snow.mp4"
 POSTER_PNG = "snow_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (500.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((1160.0, 329.28), 26.0), ((1085.0, 323.68), 16.0), ((1010.0, 318.08), 10.0)]
+BUBBLE_C = (500.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
+TRAILS = [((1160.0, 500.8), 26.0), ((1085.0, 472.3), 16.0), ((1010.0, 443.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('눈이 조용히 쌓인다', '세상이 하얗게 덮인다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="snowman", bg="field", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=235, handprop="none",
-        custom='snow')
+        custom='d_snow')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_tree_shade.mp4"
 POSTER_PNG = "tree_shade_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1480.0, 260.0)
+BUBBLE_C = (1480.0, 250.0)
 BUBBLE_RX, BUBBLE_RY = 400.0, 190.0
-TRAILS = [((969.6, 326.88), 26.0), ((1027.6, 319.28), 16.0), ((1085.6, 311.68), 10.0)]
+TRAILS = [((846.4, 558.0), 26.0), ((918.4, 523.0), 16.0), ((990.4, 488.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('나무 그늘이 시원하다', '잠시 쉬어 가는 길이다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="tree", bg="field", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=172, handprop="none",
-        custom='tree_shade')
+        custom='d_tree_shade')

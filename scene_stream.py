@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_stream.mp4"
 POSTER_PNG = "stream_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((904.4, 396.8), 26.0), ((966.4, 385.8), 16.0), ((1028.4, 374.8), 10.0)]
+BUBBLE_C = (1450.0, 280.0)
+BUBBLE_RX, BUBBLE_RY = 440.0, 200.0
+TRAILS = [((737.2, 447.2), 26.0), ((818.2, 428.2), 16.0), ((899.2, 409.2), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('물소리가 졸졸 흐른다', '발끝이 시원하다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit_knee", prop="none", bg="water", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=151, handprop="none",
-        custom='stream')
+        custom='d_stream')

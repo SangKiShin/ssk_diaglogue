@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_starry.mp4"
 POSTER_PNG = "starry_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1400.0, 280.0)
+BUBBLE_C = (1400.0, 260.0)
 BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((968.8, 596.8), 26.0), ((1017.8, 560.8), 16.0), ((1066.8, 524.8), 10.0)]
+TRAILS = [((713.6, 761.6), 26.0), ((791.6, 704.6), 16.0), ((869.6, 647.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('별이 하늘에 가득하다', '우주는 생각보다 가깝다')
@@ -29,4 +29,4 @@ def build_scene():
         family="lie", prop="none", bg="night", arm="lie",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=263, handprop="none",
-        custom='starry')
+        custom='d_starry')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_rain.mp4"
 POSTER_PNG = "rain_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 210.0
-TRAILS = [((834.0, 329.28), 26.0), ((904.0, 323.68), 16.0), ((974.0, 318.08), 10.0)]
+BUBBLE_C = (1450.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
+TRAILS = [((860.4, 500.8), 26.0), ((927.4, 472.3), 16.0), ((994.4, 443.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('빗방울이 우산을 두드린다', '비는 곧 그칠 것이다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="field", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=228, handprop="umbrella",
-        custom='rain')
+        custom='d_rain')

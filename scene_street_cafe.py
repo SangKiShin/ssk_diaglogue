@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_street_cafe.mp4"
 POSTER_PNG = "street_cafe_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1440.0, 240.0)
-BUBBLE_RX, BUBBLE_RY = 380.0, 170.0
-TRAILS = [((1140.8, 324.48), 26.0), ((1174.8, 314.88), 16.0), ((1208.8, 305.28), 10.0)]
+BUBBLE_C = (500.0, 240.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((1212.8, 432.72), 26.0), ((1131.8, 410.82), 16.0), ((1050.8, 388.92), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('거리의 소리가 멀어진다', '커피 한 잔의 여유')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="table", bg="city", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=333, handprop="cup",
-        custom='street_cafe')
+        custom='d_street_cafe')
