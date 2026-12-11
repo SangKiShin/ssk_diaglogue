@@ -15,21 +15,35 @@ txt의 비어있지 않은 줄 1줄 = 문장 1개 = 구간 1개. 각 문장에 1
   python3 make_monologue.py sample_dialogue.txt --scenes bench,reading,window
   python3 make_monologue.py sample_dialogue.txt --intro fast       # 모든 구간 씬 그려짐 20배 빠르게
   python3 make_monologue.py sample_dialogue.txt --intro skip       # 모든 구간 리빌 없이 바로 시작
+  python3 make_monologue.py sample_dialogue.txt --music bgm.wav   # 배경 음악 + 시작/끝 페이드
+  python3 make_monologue.py sample_dialogue.txt --title "10년의 계획"
+                                                        # 시작 카드에 제목 표기
 
 인트로(--intro): 각 구간은 씬이 그려지는 인트로(약 6초) 뒤에 말풍선이
 뜬다. 선택한 모드는 첫 구간을 포함해 모든 구간에 적용한다.
 full(기본)=그대로, fast=리빌 20배 빠름(인트로 약 0.8초, full보다
 구간당 약 1초 단축), skip=리빌 없이 씬이 다 그려진 상태로 시작(약 0.5초).
 머무는 시간(hold)은 건드리지 않는다. 글자를 읽을 시간이 필요하다.
+
+음악(--music): .wav 등 오디오 파일을 영상의 소리로 쓴다. 음악이 영상보다
+짧으면 반복하고, 길면 영상 길이에 맞게 자른다. 시작과 끝에 fade in /
+fade out(기본 1초, --music-fade로 조절)을 적용한다. mp4 모드에서만
+적용되고, stills·plan-only에서는 무시된다.
+
+시작·종료 카드: mp4 앞뒤에 일관된 표지·맺음 장면을 붙인다(시작 2.5초 +
+종료 2.0초). 시작 카드에는 --title로 준 대화 제목이 들어가고, 없으면
+제목 없이 표지만 나온다. 종료 카드에는 글자가 없다. --no-bookends로
+끌 수 있다.
 """
 import argparse
+import math
 import os
 import random
 import subprocess
 import sys
 import tempfile
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -68,15 +82,23 @@ def assign_scenes(lines, pool, seed):
     return assigned
 
 
-# 인트로 모드 → 리빌 배율. 첫 구간은 항상 full(1.0), 이후 구간에만 적용.
+# 인트로 모드 → 리빌 배율. 첫 구간을 포함해 모든 구간에 적용한다.
 INTRO_SCALES = {"full": 1.0, "fast": 0.05, "skip": 0.0}
 
 
-def write_plan(path, lines, scenes, seed, hold, cps, durs=None, total=None, intro="full"):
+def write_plan(path, lines, scenes, seed, hold, cps, durs=None, total=None,
+               intro="full", music=None, music_fade=None, title=None, bookends=True):
     """계획 파일: 인덱스, 씬 id, 문장 (+ 렌더 후에는 구간 길이·총 길이)."""
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("# 모놀로그 계획 (seed=%d, hold=%.2f, cps=%.1f, intro=%s, 문장 %d개)\n"
                  % (seed, hold, cps, intro, len(lines)))
+        if title:
+            fh.write("# 제목: %s\n" % title)
+        if bookends:
+            fh.write("# 시작·종료 카드: %.1f초 + %.1f초\n"
+                     % (BOOKEND_START_DUR, BOOKEND_END_DUR))
+        if music:
+            fh.write("# 음악: %s (fade %.1f초)\n" % (music, music_fade))
         for i, (sid, s) in enumerate(zip(scenes, lines)):
             if durs is not None:
                 fh.write("[%d] %s  (%.2fs)  %s\n" % (i, sid, durs[i], s))
@@ -117,6 +139,186 @@ def concat_segments(seg_paths, dst):
     return False
 
 
+# 시작·종료 카드(북엔드): 모든 영상에 일관되게 들어가는 표지·맺음 장면.
+BOOKEND_START_DUR = 2.5
+BOOKEND_END_DUR = 2.0
+BOOKEND_FADE = 0.6
+
+
+def _bookend_base():
+    """시작/종료 카드 공용 밑바탕: 종이 + 이중 액자 + 모서리 장식."""
+    import numpy as np
+    img = Image.fromarray((eng.make_paper() * 255).astype(np.uint8))
+    d = ImageDraw.Draw(img, "RGBA")
+    rnd = random.Random(21)
+    for inset, wd, al in ((90, 4, 215), (114, 2, 160)):
+        pts = [(inset + rnd.uniform(-2, 2), inset + rnd.uniform(-2, 2)),
+               (eng.W - inset + rnd.uniform(-2, 2), inset + rnd.uniform(-2, 2)),
+               (eng.W - inset + rnd.uniform(-2, 2), eng.H - inset + rnd.uniform(-2, 2)),
+               (inset + rnd.uniform(-2, 2), eng.H - inset + rnd.uniform(-2, 2))]
+        d.line(pts + [pts[0]], fill=(48, 48, 52, al), width=wd, joint="curve")
+    # 모서리 장식: 작은 L자 꺾쇠 4개
+    for (cx, cy, sx, sy) in ((90, 90, 1, 1), (eng.W - 90, 90, -1, 1),
+                             (90, eng.H - 90, 1, -1), (eng.W - 90, eng.H - 90, -1, -1)):
+        d.line([(cx + 26 * sx, cy), (cx, cy), (cx, cy + 26 * sy)],
+               fill=(60, 60, 64, 190), width=3, joint="curve")
+    return img, d
+
+
+def _draw_sun(d, cx, cy, r, al=200):
+    """작은 해 + 광선 8개."""
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(56, 56, 60, al), width=3)
+    for k in range(8):
+        ang = k * 3.14159 / 4
+        x0 = cx + (r + 10) * math.cos(ang)
+        y0 = cy + (r + 10) * math.sin(ang)
+        x1 = cx + (r + 26) * math.cos(ang)
+        y1 = cy + (r + 26) * math.sin(ang)
+        d.line([(x0, y0), (x1, y1)], fill=(80, 80, 84, al), width=3)
+
+
+def _draw_bird(d, cx, cy, s, al=190):
+    """작은 새 한 마리(두 곡선)."""
+    d.line([(cx - s, cy + 6), (cx, cy), (cx + s, cy + 6)],
+           fill=(60, 60, 64, al), width=3, joint="curve")
+
+
+def _fit_font(text, max_w, start_size=120):
+    """너비에 맞는 가장 큰 볼드 폰트."""
+    size = start_size
+    while size > 40:
+        f = ImageFont.truetype(eng.FONT_B, size)
+        if f.getlength(text) <= max_w:
+            return f
+        size -= 6
+    return ImageFont.truetype(eng.FONT_B, 40)
+
+
+def _draw_start_card(title):
+    """시작 카드: 해 + 제목(있을 때만) + 가름줄 + 점 3개."""
+    import numpy as np
+    img, d = _bookend_base()
+    _draw_sun(d, eng.W // 2, 250, 34)
+    if title:
+        lines = [s for s in title.split("\n") if s]
+        fonts = [_fit_font(s, 1500) for s in lines]
+        total_h = sum(f.size for f in fonts) + 18 * (len(fonts) - 1)
+        y = 540 - total_h // 2
+        for s, f in zip(lines, fonts):
+            d.text((eng.W // 2, y + f.size // 2), s, font=f,
+                   fill=(34, 34, 38, 235), anchor="mm")
+            y += f.size + 18
+        rule_y = 540 + total_h // 2 + 60
+    else:
+        rule_y = 620
+    d.line([(eng.W // 2 - 180, rule_y), (eng.W // 2 + 180, rule_y)],
+           fill=(90, 90, 94, 170), width=2)
+    for dx in (-46, 0, 46):
+        d.ellipse([eng.W // 2 + dx - 5, rule_y + 34, eng.W // 2 + dx + 5, rule_y + 44],
+                  fill=(70, 70, 74, 190))
+    vig = eng.make_vignette()
+    arr = np.asarray(img, np.float32) / 255.0
+    arr = np.clip(arr * vig[..., None], 0, 1)
+    return (arr * 255).astype(np.uint8)
+
+
+def _draw_end_card():
+    """종료 카드: 글자 없음. 지평선 + 지는 해 + 작은 나무 + 새."""
+    import numpy as np
+    img, d = _bookend_base()
+    # 지는 해 (반원)
+    d.arc([eng.W // 2 - 120, 470, eng.W // 2 + 120, 710],
+          start=180, end=360, fill=(56, 56, 60, 205), width=4)
+    d.line([(eng.W // 2 - 120, 590), (eng.W // 2 + 120, 590)],
+           fill=(56, 56, 60, 205), width=4)
+    for k, ang in enumerate((200, 225, 250, 290, 315, 340)):
+        a = ang * 3.14159 / 180
+        x0 = eng.W // 2 + 138 * math.cos(a)
+        y0 = 590 + 138 * math.sin(a)
+        x1 = eng.W // 2 + 162 * math.cos(a)
+        y1 = 590 + 162 * math.sin(a)
+        d.line([(x0, y0), (x1, y1)], fill=(80, 80, 84, 180), width=3)
+    # 지평선 + 작은 나무
+    d.line([(300, 700), (eng.W - 300, 700)], fill=(70, 70, 74, 190), width=3)
+    d.line([(1450, 700), (1450, 610)], fill=(52, 52, 56, 210), width=5)
+    for (bx, by, br) in ((1420, 600, 34), (1450, 572, 42), (1482, 600, 32)):
+        d.ellipse([bx - br, by - br, bx + br, by + br],
+                  outline=(56, 56, 60, 200), width=3)
+    _draw_bird(d, 520, 480, 18)
+    _draw_bird(d, 620, 440, 13)
+    vig = eng.make_vignette()
+    arr = np.asarray(img, np.float32) / 255.0
+    arr = np.clip(arr * vig[..., None], 0, 1)
+    return (arr * 255).astype(np.uint8)
+
+
+def _render_bookend(img_u8, dur, fade_in, fade_out):
+    """정적 카드를 fade in/out과 함께 mp4 렌더 함수로 만든다."""
+    import numpy as np
+    base = img_u8.astype(np.float32) / 255.0
+    paper = eng.make_paper()
+
+    def render(t):
+        a = 1.0
+        if fade_in > 0 and t < fade_in:
+            a = min(1.0, t / fade_in)
+        if fade_out > 0 and t > dur - fade_out:
+            a = min(a, max(0.0, (dur - t) / fade_out))
+        a = a * a * (3 - 2 * a)  # smoothstep
+        return (np.clip(base * a + paper * (1 - a), 0, 1) * 255).astype(np.uint8)
+
+    return render
+
+
+def render_bookends(tmpdir, title):
+    """시작 카드 + 종료 카드를 렌더해 경로 2개를 돌려준다."""
+    start_path = os.path.join(tmpdir, "bookend_start.mp4")
+    end_path = os.path.join(tmpdir, "bookend_end.mp4")
+    eng.render_mp4(_render_bookend(_draw_start_card(title), BOOKEND_START_DUR,
+                                   BOOKEND_FADE, 0.0),
+                   BOOKEND_START_DUR, start_path)
+    eng.render_mp4(_render_bookend(_draw_end_card(), BOOKEND_END_DUR,
+                                   0.0, BOOKEND_FADE),
+                   BOOKEND_END_DUR, end_path)
+    return start_path, end_path
+
+
+def add_music(video_path, music_path, duration, fade=1.0):
+    """합쳐진 무성 영상에 배경 음악을 입힌다.
+
+    음악이 영상보다 짧으면 반복하고, 길면 영상 길이에 맞게 자른다.
+    시작과 끝에 fade in / fade out을 적용한다.
+    성공 시 True, 실패 시 False를 돌려준다(무성 영상은 그대로 남는다).
+    """
+    if not os.path.isfile(music_path):
+        print("음악 파일을 찾을 수 없습니다: %s" % music_path, file=sys.stderr)
+        return False
+    fade = max(0.0, min(float(fade), duration / 2.0)) if duration > 0 else 0.0
+    tmp = video_path + ".music.tmp.mp4"
+    if fade > 0:
+        af = ("[1:a]afade=t=in:st=0:d=%.3f,afade=t=out:st=%.3f:d=%.3f[a]"
+              % (fade, duration - fade, fade))
+    else:
+        af = "[1:a]anull[a]"
+    cmd = ["ffmpeg", "-y", "-i", video_path,
+           "-stream_loop", "-1", "-i", music_path,
+           "-filter_complex", af,
+           "-map", "0:v", "-map", "[a]",
+           "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+           "-t", "%.3f" % duration, "-movflags", "+faststart", tmp]
+    r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    if r.returncode != 0:
+        print("음악 입히기 실패(무성 영상을 그대로 둡니다): %s"
+              % r.stderr.decode("utf-8", "replace")[-500:], file=sys.stderr)
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        return False
+    os.replace(tmp, video_path)
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser(description="독백 txt → 문장마다 다른 씬의 모놀로그 mp4")
     ap.add_argument("script", nargs="?", default=None,
@@ -135,9 +337,19 @@ def main():
     ap.add_argument("--hold", type=float, default=1.4, help="타이핑 끝 후 유지(초, 기본 1.4)")
     ap.add_argument("--cps", type=float, default=10.0, help="타이핑 속도(자/초, 기본 10)")
     ap.add_argument("--intro", default="full", choices=sorted(INTRO_SCALES),
-                    help="두 번째 구간부터의 인트로: full=그대로(약 6초), "
-                         "fast=리빌 4배 빠름(약 2초), skip=리빌 없음(약 0.5초). "
-                         "첫 구간은 항상 full. 기본 full")
+                    help="모든 구간의 인트로: full=그대로(약 6초), "
+                         "fast=리빌 20배 빠름(구간당 약 1초 단축), "
+                         "skip=리빌 없음(약 0.5초). 기본 full")
+    ap.add_argument("--music", default=None,
+                    help="배경 음악 파일(.wav 등 ffmpeg이 읽을 수 있는 오디오). "
+                         "영상 길이에 맞게 반복·자르고 시작/끝에 페이드를 적용한다. "
+                         "mp4 모드에서만 적용된다")
+    ap.add_argument("--music-fade", type=float, default=1.0,
+                    help="음악 fade in/out 길이(초, 기본 1.0)")
+    ap.add_argument("--title", default=None,
+                    help="시작 카드에 표기할 대화 제목(없으면 제목 없이 시작 카드만)")
+    ap.add_argument("--no-bookends", action="store_true",
+                    help="시작·종료 카드를 넣지 않고 구간만 이어 붙인다")
     ap.add_argument("--plan-only", action="store_true",
                     help="씬 배정만 출력하고 계획 파일을 쓴 뒤 렌더하지 않고 종료")
     argv = sys.argv[1:]
@@ -190,7 +402,10 @@ def main():
     os.makedirs(eng.PREV, exist_ok=True)
 
     if args.plan_only:
-        write_plan(plan_path, lines, assigned, seed, args.hold, args.cps, intro=args.intro)
+        if args.music:
+            print("--music은 mp4 모드에서만 적용됩니다 (계획만 저장)", file=sys.stderr)
+        write_plan(plan_path, lines, assigned, seed, args.hold, args.cps, intro=args.intro,
+                   title=args.title, bookends=not args.no_bookends)
         print("계획만 저장했습니다: %s" % plan_path)
         return
 
@@ -229,15 +444,31 @@ def main():
                 pass
 
     if mode == "stills":
+        if args.music:
+            print("--music은 mp4 모드에서만 적용됩니다 (스틸에는 소리가 없습니다)",
+                  file=sys.stderr)
         write_plan(plan_path, lines, assigned, seed, args.hold, args.cps,
-                   durs=durs, total=sum(durs), intro=args.intro)
+                   durs=durs, total=sum(durs), intro=args.intro,
+                   title=args.title, bookends=not args.no_bookends)
         print("스틸 %d장 완료, 계획: %s" % (len(lines), plan_path))
         return
 
     total = sum(durs)
+    # 시작·종료 카드: 구간 앞뒤에 붙인다 (mp4 모드 기본).
+    if not args.no_bookends:
+        print("시작·종료 카드 만드는 중... (%.1fs + %.1fs)"
+              % (BOOKEND_START_DUR, BOOKEND_END_DUR))
+        start_path, end_path = render_bookends(tmpdir, args.title)
+        seg_paths = [start_path] + seg_paths + [end_path]
+        total += BOOKEND_START_DUR + BOOKEND_END_DUR
     print("구간 %d개 합치는 중... (총 %.2fs)" % (len(seg_paths), total))
     if not concat_segments(seg_paths, dst):
         sys.exit("이어 붙이기 실패: %s" % dst)
+    music_applied = False
+    if args.music:
+        music_applied = add_music(dst, args.music, total, args.music_fade)
+        if music_applied:
+            print("음악 적용: %s (fade %.1f초)" % (args.music, args.music_fade))
     # 임시 구간 파일 정리
     for p in seg_paths:
         try:
@@ -255,7 +486,10 @@ def main():
         pass
 
     write_plan(plan_path, lines, assigned, seed, args.hold, args.cps,
-               durs=durs, total=total, intro=args.intro)
+               durs=durs, total=total, intro=args.intro,
+               music=args.music if music_applied else None,
+               music_fade=args.music_fade if music_applied else None,
+               title=args.title, bookends=not args.no_bookends)
     # 마지막 구간 포스터 1장 (마지막 구간과 같은 인트로 배율로)
     scene = eng.load_scene(assigned[-1])
     last_scale = rest_scale
