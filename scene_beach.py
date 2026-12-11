@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_beach.mp4"
 POSTER_PNG = "beach_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((834.0, 331.68), 26.0), ((904.0, 328.08), 16.0), ((974.0, 324.48), 10.0)]
+BUBBLE_C = (1450.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
+TRAILS = [((710.8, 597.6), 26.0), ((794.8, 558.1), 16.0), ((878.8, 518.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('파도가 모래를 쓸어간다', '바다는 늘 그 자리다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="rock", bg="water", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=200, handprop="none",
-        custom='beach')
+        custom='d_beach')

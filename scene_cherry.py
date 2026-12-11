@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_cherry.mp4"
 POSTER_PNG = "cherry_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (400.0, 190.0)
-BUBBLE_RX, BUBBLE_RY = 350.0, 140.0
-TRAILS = [((664.0, 318.48), 26.0), ((634.0, 303.88), 16.0), ((604.0, 289.28), 10.0)]
+BUBBLE_C = (480.0, 210.0)
+BUBBLE_RX, BUBBLE_RY = 380.0, 170.0
+TRAILS = [((744.0, 431.76), 26.0), ((714.0, 406.56), 16.0), ((684.0, 381.36), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('벚꽃잎이 흩날린다', '봄은 짧고 아름답다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="tree", bg="field", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=340, handprop="none",
-        custom='cherry')
+        custom='d_cherry')

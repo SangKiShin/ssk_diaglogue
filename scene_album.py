@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_album.mp4"
 POSTER_PNG = "album_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (520.0, 300.0)
-BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
-TRAILS = [((1162.4, 331.68), 26.0), ((1089.4, 328.08), 16.0), ((1016.4, 324.48), 10.0)]
+BUBBLE_C = (1450.0, 280.0)
+BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
+TRAILS = [((790.0, 456.0), 26.0), ((865.0, 436.0), 16.0), ((940.0, 416.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('사진 속 아이가 웃는다', '그때의 내가 보인다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="chair", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=578, handprop="album",
-        custom='album')
+        custom='d_album')

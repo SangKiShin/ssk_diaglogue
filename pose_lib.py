@@ -922,8 +922,10 @@ def build_scene(family, prop, bg, arm, bubble_c, bubble_rx, bubble_ry, trails,
                 shift, seed=11, handprop="none", head_tilt=-11.0, head_c=None, custom=None):
     """공용 씬 빌더. scene_<id>.py의 build_scene()이 이것만 호출한다.
     shift=(SX, SY)는 인물·소품 그룹 이동. bg는 이동하지 않는다.
-    custom이 지정되면 11~20번 맞춤 빌더(CUSTOM_BUILDERS)로 간다."""
+    custom이 지정되면 세밀 빌더(CUSTOM_BUILDERS의 d_<id>)로 간다."""
     if custom is not None:
+        if custom.startswith("d_") and custom not in CUSTOM_BUILDERS:
+            _load_detailed()
         return CUSTOM_BUILDERS[custom](bubble_c, bubble_rx, bubble_ry, trails, seed)
     if head_c is None:
         head_c = (760, 640) if family == "lie" else ((980, 410) if family == "sit_knee" else ((1080, 340) if family == "lotus" else HEAD_C))
@@ -998,41 +1000,6 @@ def _custom_base(seed):
     return L, new, bg, prop, legs, torso, head, arm, handprop, front
 
 
-def _custom_person(legs, torso, head, arm, handprop, family, variant, head_c, head_tilt, seed,
-                   handprop_kind="none", hand=None, apron=False, torso_family=None):
-    draw_legs(legs, family)
-    draw_torso(torso, torso_family if torso_family is not None else family)
-    if apron:
-        _apron(torso, seed + 35)
-    draw_head(head, tilt=head_tilt, head_c=head_c, seed=seed + 40)
-    draw_arm(arm, family, variant)
-    h = hand if hand is not None else HAND_POS.get(variant, HAND_POS["rest"])
-    draw_handprop(handprop, handprop_kind, seed + 70, h)
-
-
-def _room_bg(ly, seed):
-    """벽선 + 바닥 해칭(옅게). 맞춤 씬 공용 실내 배경."""
-    d = ly.d
-    stroke(d, [(60, 620), (1860, 620)], value=(150, 150, 154), alpha=60, width=1.4, wob=1.2, seed=seed, passes=1)
-    hatch(d, [[(0, 900), (1920, 900), (1920, 1080), (0, 1080)]], angle=3, spacing=36,
-          value=(158, 158, 162), alpha=50, seed=seed + 1, dash=(14, 40, 26), width=1.4)
-
-
-def _apron(ly, seed):
-    """앞치마(12·13번): 가슴부터 허리까지 덮는 천 + 어깨 끈 + 허리 매듭.
-    stand 상체 표준 좌표 기준."""
-    d = ly.d
-    ap = [(1062, 500), (1140, 500), (1158, 700), (1072, 700)]
-    solid(ly, [ap])
-    hatch(d, [ap], angle=-40, spacing=12, value=(132, 132, 136), alpha=50, seed=seed,
-          dash=(16, 34, 8), width=1.5)
-    stroke(d, ap + [ap[0]], value=(48, 48, 52), alpha=205, width=2.4, wob=1.2, seed=seed + 1)
-    stroke(d, [(1072, 500), (1052, 472)], value=(60, 60, 64), alpha=190, width=2.0, wob=0.8, seed=seed + 2, passes=1)
-    stroke(d, [(1130, 500), (1108, 472)], value=(60, 60, 64), alpha=190, width=2.0, wob=0.8, seed=seed + 3, passes=1)
-    stroke(d, [(1070, 640), (1152, 640)], value=(80, 80, 84), alpha=160, width=1.8, wob=0.8, seed=seed + 4, passes=1)
-    stroke(d, [(1152, 640), (1180, 628), (1182, 652)], value=(80, 80, 84), alpha=160, width=1.8, wob=0.8, seed=seed + 5, passes=1)
-
-
 def _custom_finish(L, new, bubble_c, rx, ry, trails, dx, dy):
     draw_bubble(L, new, bubble_c, rx, ry, trails)
     if dx or dy:
@@ -1043,372 +1010,28 @@ def _custom_finish(L, new, bubble_c, rx, ry, trails, dx, dy):
     return L
 
 
-def _build_morning_bed(bubble_c, rx, ry, trails, seed):
-    # 11번: 침대 왼쪽 끝에 앉아 기지개. 왼쪽 창문에 아침 햇살, 바닥에 슬리퍼.
-    # 인물은 왼쪽(dx=-350)으로 옮겨 침대·창문과 겹치지 않게 한다.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    d = bg.d
-    _room_bg(bg, seed)
-    frame = [(120, 240), (440, 240), (440, 600), (120, 600)]
-    stroke(d, frame + [frame[0]], value=(50, 50, 54), alpha=215, width=3.0, wob=1.2, seed=seed + 2)
-    stroke(d, [(280, 240), (280, 600)], value=(70, 70, 74), alpha=190, width=2.2, wob=0.8, seed=seed + 3, passes=1)
-    stroke(d, [(120, 420), (440, 420)], value=(70, 70, 74), alpha=190, width=2.2, wob=0.8, seed=seed + 4, passes=1)
-    sun = ellipse_poly(280, 330, 42, 42, n=28)
-    solid(bg, [sun])
-    stroke(d, sun + [sun[0]], value=(80, 80, 84), alpha=190, width=2.2, wob=0.8, seed=seed + 5)
-    for (x0, y0, x1, y1) in ((440, 300, 640, 480), (440, 400, 660, 620), (440, 500, 640, 700)):
-        stroke(d, [(x0, y0), (x1, y1)], value=(120, 120, 124), alpha=80, width=1.6, wob=0.8, seed=seed + x0, passes=1, step=6)
-    _rect_solid(bg, [(100, 600), (460, 600), (460, 624), (100, 624)], seed + 6)
-    # 침대: 매트리스 + 베개 + 헤드보드 + 이불 해칭.
-    _rect_solid(prop, [(700, 700), (1500, 700), (1500, 780), (700, 780)], seed + 10)
-    hatch(prop.d, [[(700, 700), (1100, 700), (1100, 780), (700, 780)]], angle=-40, spacing=12,
-          value=(132, 132, 136), alpha=55, seed=seed + 11, dash=(16, 34, 8), width=1.5)
-    _rect_solid(prop, [(1280, 640), (1420, 640), (1420, 700), (1280, 700)], seed + 12)
-    _rect_solid(prop, [(1420, 540), (1500, 540), (1500, 780), (1420, 780)], seed + 13)
-    for xa in (750, 1450):
-        stroke(prop.d, [(xa, 780), (xa, 900)], value=(48, 48, 52), alpha=200, width=2.4, wob=1.4, seed=seed + xa)
-    for (sx0, sy0) in ((580, 905), (660, 908)):
-        slip = [(sx0, sy0), (sx0 + 60, sy0), (sx0 + 66, sy0 + 18), (sx0, sy0 + 18)]
-        solid(prop, [slip])
-        stroke(prop.d, slip + [slip[0]], value=(60, 60, 64), alpha=200, width=2.2, wob=1.0, seed=seed + sx0)
-    _custom_person(legs, torso, head, arm, handprop, "sit", "stretch", (1000, 336), -5.0, seed)
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, -350, 0)
 
 
-def _build_kitchen(bubble_c, rx, ry, trails, seed):
-    # 12번: 서서 카운터 앞에 선 사람. 카운터 위 주전자 + 김, 벽에 걸린 프라이팬/국자.
-    # coffee(5번)의 앉아서 컵 든 구성과 정반대다.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    d = bg.d
-    _room_bg(bg, seed)
-    for yy in (300, 420):
-        stroke(d, [(60, yy), (1860, yy)], value=(150, 150, 154), alpha=45, width=1.2, wob=1.0, seed=seed + yy, passes=1)
-    _rect_solid(prop, [(150, 700), (950, 700), (950, 900), (150, 900)], seed + 10)
-    for xa in (400, 650):
-        stroke(prop.d, [(xa, 730), (xa, 880)], value=(100, 100, 104), alpha=130, width=1.5, wob=0.6, seed=seed + xa, passes=1)
-    _rect_solid(prop, [(130, 680), (970, 680), (970, 710), (130, 710)], seed + 11)
-    # 주전자 + 김.
-    ket = [(650, 610), (750, 610), (740, 680), (660, 680)]
-    solid(prop, [ket])
-    stroke(prop.d, ket + [ket[0]], value=(46, 46, 50), alpha=220, width=2.6, wob=0.8, seed=seed + 12)
-    stroke(prop.d, [(650, 630), (600, 600)], value=(46, 46, 50), alpha=210, width=2.4, wob=0.8, seed=seed + 13)
-    stroke(prop.d, [(750, 620), (782, 650)], value=(60, 60, 64), alpha=190, width=2.0, wob=0.6, seed=seed + 14, passes=1)
-    stroke(prop.d, catmull([(700, 596), (690, 570), (700, 548), (692, 524)], 6),
-           value=(120, 120, 124), alpha=130, width=1.6, wob=0.8, seed=seed + 15, passes=1)
-    # 벽에 걸린 프라이팬 + 국자(말풍선 아래쪽, 오른쪽 벽에).
-    pan = ellipse_poly(850, 510, 48, 48, n=28)
-    solid(prop, [pan])
-    stroke(prop.d, pan + [pan[0]], value=(50, 50, 54), alpha=210, width=2.4, wob=0.8, seed=seed + 16)
-    stroke(prop.d, [(893, 475), (960, 440)], value=(50, 50, 54), alpha=210, width=2.4, wob=0.8, seed=seed + 17)
-    stroke(prop.d, [(950, 450), (950, 530)], value=(50, 50, 54), alpha=210, width=2.2, wob=0.8, seed=seed + 18)
-    lad = ellipse_poly(950, 548, 18, 22, n=18)
-    stroke(prop.d, lad + [lad[0]], value=(60, 60, 64), alpha=190, width=2.0, wob=0.8, seed=seed + 19, passes=1)
-    # 카운터 오른쪽 끝 작은 컵(뻗은 손 바로 아래에).
-    cup = [(930, 640), (970, 640), (964, 680), (936, 680)]
-    solid(prop, [cup])
-    stroke(prop.d, cup + [cup[0]], value=(60, 60, 64), alpha=200, width=2.2, wob=0.8, seed=seed + 20)
-    _custom_person(legs, torso, head, arm, handprop, "stand", "forward", (1000, 336), -11.0, seed, apron=True)
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, 100, 0)
+CUSTOM_BUILDERS = {}
+
+# ------------------------------------------------- detailed 1-100 (세밀화) ---
+# 100개 씬 세밀화: detailed_XX_YY.py 모듈의 d_<id> 빌더를 합친다.
+# 정적 import를 쓰면 순환 참조가 된다(detailed 모듈이 `import pose_lib`를
+# 먼저 하면, pose_lib 끝의 from detailed ... import가 아직 정의되지 않은
+# CUSTOM_BUILDERS를 가져오려 하기 때문). 그래서 build_scene()에서 처음
+# 필요할 때 한 번만 가져온다.
+_DETAILED_MODULES = ("detailed_01_10", "detailed_11_20", "detailed_21_30",
+                     "detailed_31_40", "detailed_41_50", "detailed_51_60",
+                     "detailed_61_70", "detailed_71_80", "detailed_81_90",
+                     "detailed_91_100")
+_DETAILED_LOADED = False
 
 
-def _build_cooking(bubble_c, rx, ry, trails, seed):
-    # 13번: 스토브 앞에 선 사람, 앞치마, 국자로 냄비를 젓는다.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    d = bg.d
-    _room_bg(bg, seed)
-    for yy in (300, 420):
-        stroke(d, [(60, yy), (1860, yy)], value=(150, 150, 154), alpha=45, width=1.2, wob=1.0, seed=seed + yy, passes=1)
-    _rect_solid(prop, [(150, 640), (1080, 640), (1080, 900), (150, 900)], seed + 10)
-    _rect_solid(prop, [(130, 620), (1100, 620), (1100, 650), (130, 650)], seed + 11)
-    for (bx, by) in ((400, 635), (950, 635)):
-        ring = ellipse_poly(bx, by, 55, 14, n=24)
-        stroke(prop.d, ring + [ring[0]], value=(70, 70, 74), alpha=170, width=2.0, wob=0.8, seed=seed + bx, passes=1)
-    # 냄비 + 김 (오른쪽 버너).
-    pot = [(870, 540), (1030, 540), (1020, 640), (880, 640)]
-    solid(prop, [pot])
-    stroke(prop.d, pot + [pot[0]], value=(46, 46, 50), alpha=220, width=2.6, wob=0.8, seed=seed + 12)
-    stroke(prop.d, [(870, 540), (1030, 540)], value=(70, 70, 74), alpha=170, width=2.0, wob=0.6, seed=seed + 13, passes=1)
-    stroke(prop.d, catmull([(950, 526), (940, 500), (950, 476), (942, 452)], 6),
-           value=(120, 120, 124), alpha=130, width=1.6, wob=0.8, seed=seed + 14, passes=1)
-    stroke(prop.d, catmull([(990, 526), (1000, 502), (992, 478)], 6),
-           value=(120, 120, 124), alpha=120, width=1.5, wob=0.8, seed=seed + 15, passes=1)
-    # 오븐 문 + 손잡이.
-    door = [(200, 700), (1000, 700), (1000, 860), (200, 860)]
-    stroke(prop.d, door + [door[0]], value=(90, 90, 94), alpha=150, width=1.8, wob=0.8, seed=seed + 16, passes=1)
-    stroke(prop.d, [(250, 722), (950, 722)], value=(70, 70, 74), alpha=170, width=2.0, wob=0.6, seed=seed + 17, passes=1)
-    _custom_person(legs, torso, head, arm, handprop, "stand", "stir", (1000, 336), -11.0, seed,
-                   handprop_kind="ladle", hand=HAND_POS["stir"], apron=True)
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, 250, 0)
-
-
-def _build_balcony(bubble_c, rx, ry, trails, seed):
-    # 14번: 베란다 난간(prop_front, rooftop보다 낮다) 앞에 선 사람.
-    # 난간 위 화분 2개, 물뿌리개에서 물방울이 화분으로 떨어진다. 아래 도시 풍경.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    d = bg.d
-    stroke(d, [(300, 180), (320, 200)], value=(90, 90, 94), alpha=150, width=1.6, wob=0.5, seed=seed + 1, passes=1)
-    stroke(d, [(320, 200), (340, 180)], value=(90, 90, 94), alpha=150, width=1.6, wob=0.5, seed=seed + 2, passes=1)
-    stroke(d, [(1600, 220), (1620, 240)], value=(90, 90, 94), alpha=150, width=1.6, wob=0.5, seed=seed + 3, passes=1)
-    stroke(d, [(1620, 240), (1640, 220)], value=(90, 90, 94), alpha=150, width=1.6, wob=0.5, seed=seed + 4, passes=1)
-    for (bx, bw, bh) in ((200, 300, 100), (1500, 300, 120)):
-        rect = [(bx, 900 - bh), (bx + bw, 900 - bh), (bx + bw, 900), (bx, 900)]
-        solid(bg, [rect])
-        stroke(d, rect + [rect[0]], value=(110, 110, 114), alpha=140, width=1.8, wob=1.0, seed=seed + bx)
-        for wy in range(900 - bh + 30, 880, 40):
-            for wx in range(bx + 30, bx + bw - 20, 50):
-                stroke(d, [(wx, wy), (wx + 16, wy)], value=(130, 130, 134), alpha=100, width=1.3, wob=0.5, seed=seed + wx + wy, passes=1, step=4)
-    stroke(d, [(60, 900), (1860, 900)], value=(120, 120, 124), alpha=90, width=1.6, wob=1.2, seed=seed + 9, passes=1)
-    # 난간 + 화분 (front 레이어, 인물과 함께 이동한다).
-    for yy in (780, 870):
-        stroke(front.d, [(150, yy), (1650, yy)], value=(46, 46, 50), alpha=220, width=3.0, wob=1.0, seed=seed + yy)
-    for px in (150, 500, 850, 1200, 1550):
-        stroke(front.d, [(px, 780), (px, 902)], value=(50, 50, 54), alpha=210, width=2.6, wob=1.0, seed=seed + px)
-    for (px0, px1) in ((700, 820), (1350, 1470)):
-        pot = [(px0, 700), (px1, 700), (px1 - 10, 780), (px0 + 10, 780)]
-        solid(front, [pot])
-        stroke(front.d, pot + [pot[0]], value=(48, 48, 52), alpha=215, width=2.6, wob=1.0, seed=seed + px0)
-        for (lx, ly_, r, rot) in ((px0 + 30, 640, 26, -0.5), (px0 + 60, 600, 30, 0.2), (px0 + 95, 650, 24, 0.5)):
-            leaf = ellipse_poly(lx, ly_, r, r * 1.6, n=18, rot=rot)
-            stroke(front.d, leaf + [leaf[0]], value=(80, 80, 84), alpha=170, width=1.8, wob=0.8, seed=seed + lx, passes=1)
-    _custom_person(legs, torso, head, arm, handprop, "stand", "forward", (1000, 336), -11.0, seed,
-                   handprop_kind="watering_can", hand=HAND_POS["forward"])
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, 100, 0)
-
-
-def _build_desk_home(bubble_c, rx, ry, trails, seed):
-    # 15번: library(9번)와 다르게 — 책상이 왼쪽, 노트북을 크게, 스탠드 빛 콘,
-    # 어질러진 종이, 머그컵. 인물은 오른쪽에 앉아 키보드에 손을 뻗는다.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    d = bg.d
-    _room_bg(bg, seed)
-    rug = ellipse_poly(550, 950, 400, 20, n=28)
-    stroke(d, rug + [rug[0]], value=(120, 120, 124), alpha=80, width=1.6, wob=1.0, seed=seed + 1, passes=1)
-    # 책상 + 의자.
-    _rect_solid(prop, [(150, 700), (1000, 700), (1000, 730), (150, 730)], seed + 10)
-    for xa in (200, 950):
-        stroke(prop.d, [(xa, 730), (xa, 900)], value=(48, 48, 52), alpha=200, width=2.4, wob=1.4, seed=seed + xa)
-    _rect_solid(prop, [(1150, 700), (1450, 700), (1450, 740), (1150, 740)], seed + 11)
-    for xa in (1200, 1400):
-        stroke(prop.d, [(xa, 740), (xa, 900)], value=(48, 48, 52), alpha=200, width=2.4, wob=1.4, seed=seed + xa)
-    # 큰 노트북: 화면 + 빛 + 코드 줄 + 받침(말풍선 아래로 내려 화면이 안 겹치게).
-    scr = [(640, 500), (980, 500), (980, 700), (640, 700)]
-    solid(prop, [scr])
-    hatch(prop.d, [scr], angle=0, spacing=8, value=(140, 140, 144), alpha=70, seed=seed + 12,
-          dash=(10, 18, 6), width=1.4)
-    stroke(prop.d, scr + [scr[0]], value=(44, 44, 48), alpha=220, width=2.8, wob=1.0, seed=seed + 13)
-    for yy in (540, 580, 620, 660):
-        stroke(prop.d, [(680, yy), (940, yy)], value=(100, 100, 104), alpha=140, width=1.5, wob=0.5, seed=seed + yy, passes=1, step=5)
-    _rect_solid(prop, [(620, 690), (1000, 690), (1000, 715), (620, 715)], seed + 14)
-    # 스탠드 + 빛 콘.
-    _rect_solid(prop, [(230, 675), (270, 675), (270, 700), (230, 700)], seed + 15)
-    stroke(prop.d, [(250, 560), (250, 675)], value=(50, 50, 54), alpha=210, width=2.4, wob=0.8, seed=seed + 16)
-    shade = [(210, 520), (290, 520), (300, 560), (200, 560)]
-    solid(prop, [shade])
-    stroke(prop.d, shade + [shade[0]], value=(50, 50, 54), alpha=210, width=2.4, wob=0.8, seed=seed + 17)
-    for (x0, y0, x1, y1) in ((220, 560, 180, 700), (280, 560, 330, 700), (250, 560, 255, 700)):
-        stroke(prop.d, [(x0, y0), (x1, y1)], value=(130, 130, 134), alpha=60, width=1.4, wob=0.8, seed=seed + x0, passes=1, step=6)
-    # 어질러진 종이 + 머그컵.
-    for (px0, py0, px1, py1) in ((350, 690, 430, 710), (450, 695, 540, 712)):
-        paper = [(px0, py0), (px1, py0), (px1, py1), (px0, py1)]
-        stroke(prop.d, paper + [paper[0]], value=(90, 90, 94), alpha=160, width=1.6, wob=0.8, seed=seed + px0, passes=1)
-        stroke(prop.d, [(px0 + 10, py0 + 8), (px1 - 10, py0 + 8)], value=(120, 120, 124), alpha=120, width=1.3, wob=0.5, seed=seed + px0 + 1, passes=1, step=4)
-    mug = [(430, 640), (470, 640), (464, 690), (436, 690)]
-    solid(prop, [mug])
-    stroke(prop.d, mug + [mug[0]], value=(60, 60, 64), alpha=200, width=2.2, wob=0.8, seed=seed + 18)
-    _custom_person(legs, torso, head, arm, handprop, "sit", "forward", (1000, 336), -11.0, seed)
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, 150, 0)
-
-
-def _build_sewing(bubble_c, rx, ry, trails, seed):
-    # 16번: 탁자 위 실타래 2개 + 골무, 무릎 위 천 + 바늘·실.
-    # 천은 인물과 함께 움직이는 front 레이어에 그려 무릎 위에 얹힌다.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    d = bg.d
-    _room_bg(bg, seed)
-    _rect_solid(prop, [(1100, 640), (1500, 640), (1500, 680), (1100, 680)], seed + 10)
-    for xa in (1150, 1450):
-        stroke(prop.d, [(xa, 680), (xa, 900)], value=(48, 48, 52), alpha=200, width=2.4, wob=1.4, seed=seed + xa)
-    for (sx0, sy0) in ((1185, 595), (1335, 600)):
-        spool = [(sx0, sy0), (sx0 + 30, sy0), (sx0 + 30, sy0 + 45), (sx0, sy0 + 45)]
-        solid(prop, [spool])
-        stroke(prop.d, spool + [spool[0]], value=(50, 50, 54), alpha=210, width=2.2, wob=0.8, seed=seed + sx0)
-        stroke(prop.d, [(sx0 - 4, sy0), (sx0 + 34, sy0)], value=(50, 50, 54), alpha=190, width=2.0, wob=0.6, seed=seed + sx0 + 1, passes=1)
-        stroke(prop.d, [(sx0 - 4, sy0 + 45), (sx0 + 34, sy0 + 45)], value=(50, 50, 54), alpha=190, width=2.0, wob=0.6, seed=seed + sx0 + 2, passes=1)
-    thim = blob(1290, 628, 16, 14, bumps=4, seed=seed + 20, amp=0.1)
-    stroke(prop.d, thim + [thim[0]], value=(70, 70, 74), alpha=180, width=1.8, wob=0.8, seed=seed + 21, passes=1)
-    # 무릎 위 천 (front, 인물과 함께 이동). 허벅지(무릎 ~850) 위에만 얹히게.
-    cloth = [(800, 645), (950, 645), (950, 745), (800, 745)]
-    solid(front, [cloth])
-    hatch(front.d, [cloth], angle=-40, spacing=11, value=(132, 132, 136), alpha=55, seed=seed + 22,
-          dash=(14, 32, 8), width=1.4)
-    stroke(front.d, cloth + [cloth[0]], value=(44, 44, 48), alpha=215, width=2.6, wob=1.2, seed=seed + 23)
-    for yy in (675, 705, 730):
-        stroke(front.d, [(815, yy), (935, yy - 6)], value=(100, 100, 104), alpha=140, width=1.4, wob=0.5, seed=seed + yy, passes=1, step=5)
-    _custom_person(legs, torso, head, arm, handprop, "sit", "rest", (1000, 336), -11.0, seed,
-                   handprop_kind="needle", hand=HAND_POS["rest"])
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, -250, 0)
-
-
-def _build_laundry(bubble_c, rx, ry, trails, seed):
-    # 17번: 빨랫줄에 셔츠 3장(소매 있음), 팔을 위로 뻗어 집게를 잡는다.
-    # 발밑에 빨래 바구니. 배경은 들판.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    draw_bg(bg, "field", seed, (0, 0))
-    d = prop.d
-    # 빨랫줄은 머리(아래 ~390) 아래로, 말풍선(아래 ~350) 아래로 지난다.
-    stroke(d, [(150, 420), (1800, 410)], value=(50, 50, 54), alpha=210, width=2.2, wob=0.8, seed=seed + 1)
-    for (sx0, sx1, top, bot) in ((300, 500, 420, 660), (600, 800, 415, 640), (880, 1080, 410, 640)):
-        body = [(sx0, top), (sx1, top), (sx1, bot), (sx0, bot)]
-        solid(prop, [body])
-        hatch(d, [body], angle=-40, spacing=12, value=(132, 132, 136), alpha=45, seed=seed + sx0,
-              dash=(16, 34, 8), width=1.4)
-        stroke(d, body + [body[0]], value=(48, 48, 52), alpha=215, width=2.6, wob=1.0, seed=seed + sx0 + 1)
-        sl = [(sx0, top + 20), (sx0 - 50, top + 90), (sx0, top + 100)]
-        sr = [(sx1, top + 20), (sx1 + 50, top + 90), (sx1, top + 100)]
-        stroke(d, sl + [sl[0]], value=(48, 48, 52), alpha=200, width=2.2, wob=0.8, seed=seed + sx0 + 2)
-        stroke(d, sr + [sr[0]], value=(48, 48, 52), alpha=200, width=2.2, wob=0.8, seed=seed + sx0 + 3)
-        stroke(d, [(sx0 + 70, top), (sx0 + 100, top + 18), (sx0 + 130, top)], value=(70, 70, 74), alpha=170, width=1.8, wob=0.6, seed=seed + sx0 + 4, passes=1)
-        for px in (sx0 + 40, sx1 - 40):
-            stroke(d, [(px, top - 8), (px + 14, top - 8), (px + 14, top + 8), (px, top + 8)],
-                   value=(50, 50, 54), alpha=200, width=2.0, wob=0.6, seed=seed + px, passes=1)
-    # 빨래 바구니 + 빨랫감.
-    heap = blob(1350, 800, 55, 40, bumps=5, seed=seed + 30, amp=0.12)
-    solid(prop, [heap])
-    stroke(d, heap + [heap[0]], value=(70, 70, 74), alpha=180, width=2.0, wob=1.0, seed=seed + 31)
-    basket = [(1250, 820), (1450, 820), (1420, 900), (1280, 900)]
-    solid(prop, [basket])
-    stroke(d, basket + [basket[0]], value=(48, 48, 52), alpha=215, width=2.6, wob=1.0, seed=seed + 32)
-    _custom_person(legs, torso, head, arm, handprop, "stand", "reach", (1000, 336), -11.0, seed)
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, 0, 0)
-
-
-def _build_plant(bubble_c, rx, ry, trails, seed):
-    # 18번: 무릎 꿇고 큰 화분 가꾸기. 큰 잎 화분 + 물뿌리개 + 흙삽.
-    # 기존 작은 plant 소품과 다르게 화분을 크게, 인물은 무릎 꿇은 자세.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    draw_bg(bg, "field", seed, (0, 0))
-    d = prop.d
-    pot = [(600, 700), (850, 700), (830, 900), (620, 900)]
-    solid(prop, [pot])
-    hatch(d, [pot], angle=-40, spacing=12, value=(132, 132, 136), alpha=50, seed=seed + 1,
-          dash=(16, 34, 8), width=1.5)
-    stroke(d, pot + [pot[0]], value=(48, 48, 52), alpha=215, width=2.6, wob=1.2, seed=seed + 2)
-    stroke(d, [(610, 720), (840, 720)], value=(90, 90, 94), alpha=150, width=1.8, wob=0.8, seed=seed + 3, passes=1)
-    # 잎은 뾰족한 렌즈 모양 + 잎맥 — 동그란 타원은 줄기와 합쳐져 풍선처럼 보인다.
-    for (lx, ly_, r, lry, lean) in ((655, 625, 42, 68, -28), (740, 575, 46, 78, 6),
-                                    (810, 630, 40, 62, 26), (705, 660, 32, 48, -12)):
-        pts = [(lx, ly_ + lry), (lx + r, ly_ + lry * 0.15), (lx + lean, ly_ - lry), (lx - r, ly_ + lry * 0.15)]
-        leaf = catmull(pts + [pts[0]], 10)
-        solid(prop, [leaf])
-        stroke(d, leaf + [leaf[0]], value=(70, 70, 74), alpha=180, width=2.2, wob=1.0, seed=seed + lx)
-        stroke(d, [(lx, ly_ + lry * 0.7), (lx + lean * 0.8, ly_ - lry * 0.7)],
-               value=(90, 90, 94), alpha=140, width=1.6, wob=0.6, seed=seed + lx + 1, passes=1)
-        stroke(d, [(lx, ly_ + r), (725, 700)], value=(80, 80, 84), alpha=150, width=1.8, wob=0.8, seed=seed + lx + 2, passes=1)
-    stroke(d, [(780, 640), (800, 680)], value=(60, 60, 64), alpha=200, width=2.4, wob=0.8, seed=seed + 4)
-    blade = [(785, 680), (815, 680), (800, 712)]
-    solid(prop, [blade])
-    stroke(d, blade + [blade[0]], value=(60, 60, 64), alpha=200, width=2.2, wob=0.8, seed=seed + 5)
-    _custom_person(legs, torso, head, arm, handprop, "kneel", "kneel", (1080, 340), -14.0, seed,
-                   handprop_kind="watering_can", hand=HAND_POS["kneel"], torso_family="lotus")
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, -100, 0)
-
-
-def _build_mirror(bubble_c, rx, ry, trails, seed):
-    # 19번: 벽에 큰 거울 + 거울 속 옅은 반사(좌우 반전, alpha 낮게).
-    # 손에 빗을 들고 머리에 닿게 한다.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    d = bg.d
-    _room_bg(bg, seed)
-    _rect_solid(prop, [(200, 280), (600, 280), (600, 880), (200, 880)], seed + 10)
-    glass = [(230, 310), (570, 310), (570, 850), (230, 850)]
-    solid(prop, [glass])
-    stroke(prop.d, glass + [glass[0]], value=(70, 70, 74), alpha=190, width=2.2, wob=1.0, seed=seed + 11)
-    # 반사(옅은 선만, solid 없음): 거울 속 인물은 오른쪽을 본다.
-    g = prop.d
-    gh = ellipse_poly(400, 430, 45, 50, n=24)
-    stroke(g, gh + [gh[0]], value=(90, 90, 94), alpha=100, width=2.0, wob=1.0, seed=seed + 12, passes=1)
-    stroke(g, catmull([(430, 420), (442, 435), (432, 450)], 5), value=(90, 90, 94), alpha=100, width=2.0, wob=0.7, seed=seed + 13, passes=1)
-    stroke(g, catmull([(420, 422), (428, 428), (436, 422)], 5), value=(90, 90, 94), alpha=100, width=1.8, wob=0.6, seed=seed + 14, passes=1)
-    stroke(g, [(370, 520), (430, 520), (445, 700), (360, 700)] + [(370, 520)], value=(90, 90, 94), alpha=100, width=2.0, wob=1.0, seed=seed + 15, passes=1)
-    stroke(g, [(380, 700), (370, 850)], value=(90, 90, 94), alpha=100, width=2.0, wob=0.8, seed=seed + 16, passes=1)
-    stroke(g, [(420, 700), (430, 850)], value=(90, 90, 94), alpha=100, width=2.0, wob=0.8, seed=seed + 17, passes=1)
-    stroke(g, [(420, 540), (460, 450)], value=(90, 90, 94), alpha=100, width=2.0, wob=0.8, seed=seed + 18, passes=1)
-    stroke(g, [(450, 430), (480, 430), (480, 450), (450, 450)] + [(450, 430)], value=(90, 90, 94), alpha=100, width=1.8, wob=0.6, seed=seed + 19, passes=1)
-    _custom_person(legs, torso, head, arm, handprop, "stand", "up", (1000, 336), -11.0, seed,
-                   handprop_kind="comb", hand=HAND_POS["up"])
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, -150, 0)
-
-
-def _build_diary(bubble_c, rx, ry, trails, seed):
-    # 20번: 밤. 오른쪽 창문+달, 왼쪽 스탠드(빛 콘), 침대 끝에 앉아 무릎 위 일기장.
-    L, new, bg, prop, legs, torso, head, arm, handprop, front = _custom_base(seed)
-    d = bg.d
-    _room_bg(bg, seed)
-    frame = [(1500, 150), (1800, 150), (1800, 450), (1500, 450)]
-    stroke(d, frame + [frame[0]], value=(50, 50, 54), alpha=215, width=3.0, wob=1.2, seed=seed + 2)
-    stroke(d, [(1650, 150), (1650, 450)], value=(70, 70, 74), alpha=190, width=2.2, wob=0.8, seed=seed + 3, passes=1)
-    stroke(d, [(1500, 300), (1800, 300)], value=(70, 70, 74), alpha=190, width=2.2, wob=0.8, seed=seed + 4, passes=1)
-    moon = ellipse_poly(1680, 250, 40, 40, n=28)
-    solid(bg, [moon])
-    stroke(d, moon + [moon[0]], value=(80, 80, 84), alpha=190, width=2.2, wob=0.8, seed=seed + 5)
-    for (sx_, sy_, r) in ((1560, 200, 4), (1740, 330, 3), (1580, 380, 3)):
-        stroke(d, [(sx_ - r * 2, sy_), (sx_ + r * 2, sy_)], value=(90, 90, 94), alpha=170, width=1.6, wob=0.4, seed=seed + sx_, passes=1)
-        stroke(d, [(sx_, sy_ - r * 2), (sx_, sy_ + r * 2)], value=(90, 90, 94), alpha=170, width=1.6, wob=0.4, seed=seed + sy_, passes=1)
-    # 침대: 매트리스 + 베개 + 헤드보드.
-    _rect_solid(prop, [(1150, 700), (1750, 700), (1750, 780), (1150, 780)], seed + 10)
-    hatch(prop.d, [[(1150, 700), (1500, 700), (1500, 780), (1150, 780)]], angle=-40, spacing=12,
-          value=(132, 132, 136), alpha=55, seed=seed + 11, dash=(16, 34, 8), width=1.5)
-    _rect_solid(prop, [(1550, 640), (1680, 640), (1680, 700), (1550, 700)], seed + 12)
-    _rect_solid(prop, [(1680, 480), (1750, 480), (1750, 780), (1680, 780)], seed + 13)
-    for xa in (1200, 1700):
-        stroke(prop.d, [(xa, 780), (xa, 900)], value=(48, 48, 52), alpha=200, width=2.4, wob=1.4, seed=seed + xa)
-    # 침대 옆 협탁 + 스탠드 + 빛 콘.
-    _rect_solid(prop, [(330, 730), (620, 730), (620, 760), (330, 760)], seed + 14)
-    _rect_solid(prop, [(350, 760), (600, 760), (600, 900), (350, 900)], seed + 15)
-    _rect_solid(prop, [(450, 700), (500, 700), (500, 730), (450, 730)], seed + 16)
-    stroke(prop.d, [(472, 620), (478, 700)], value=(50, 50, 54), alpha=210, width=2.4, wob=0.8, seed=seed + 17)
-    shade = [(430, 580), (520, 580), (540, 620), (410, 620)]
-    solid(prop, [shade])
-    stroke(prop.d, shade + [shade[0]], value=(50, 50, 54), alpha=210, width=2.4, wob=0.8, seed=seed + 18)
-    for (x0, y0, x1, y1) in ((440, 620, 360, 760), (510, 620, 590, 760), (475, 620, 475, 760)):
-        stroke(prop.d, [(x0, y0), (x1, y1)], value=(130, 130, 134), alpha=60, width=1.4, wob=0.8, seed=seed + x0, passes=1, step=6)
-    _custom_person(legs, torso, head, arm, handprop, "sit", "rest", (1000, 336), -11.0, seed,
-                   handprop_kind="diary", hand=HAND_POS["rest"])
-    return _custom_finish(L, new, bubble_c, rx, ry, trails, 250, 0)
-
-
-CUSTOM_BUILDERS = {
-    "morning_bed": _build_morning_bed,
-    "kitchen": _build_kitchen,
-    "cooking": _build_cooking,
-    "balcony": _build_balcony,
-    "desk_home": _build_desk_home,
-    "sewing": _build_sewing,
-    "laundry": _build_laundry,
-    "plant": _build_plant,
-    "mirror": _build_mirror,
-    "diary": _build_diary,
-}
-
-# ------------------------------------------------------- custom 21-100 ---
-# 21~100번도 11~20번과 같은 방식으로 씬마다 맞춤 빌더로 다시 그린다.
-# 블록별 모듈(custom_21_30.py 등)에 빌더를 두고 여기서 합친다.
-# custom 모듈은 `import pose_lib as _P`만 쓰므로, 이 import 시점에는
-# pose_lib의 모든 헬퍼가 이미 정의돼 있어 순환 참조가 생기지 않는다.
-from custom_21_30 import CUSTOM_BUILDERS as _CB_21_30
-from custom_31_40 import CUSTOM_BUILDERS as _CB_31_40
-from custom_41_50 import CUSTOM_BUILDERS as _CB_41_50
-from custom_51_60 import CUSTOM_BUILDERS as _CB_51_60
-from custom_61_70 import CUSTOM_BUILDERS as _CB_61_70
-from custom_71_80 import CUSTOM_BUILDERS as _CB_71_80
-from custom_81_90 import CUSTOM_BUILDERS as _CB_81_90
-from custom_91_100 import CUSTOM_BUILDERS as _CB_91_100
-
-CUSTOM_BUILDERS.update(_CB_21_30)
-CUSTOM_BUILDERS.update(_CB_31_40)
-CUSTOM_BUILDERS.update(_CB_41_50)
-CUSTOM_BUILDERS.update(_CB_51_60)
-CUSTOM_BUILDERS.update(_CB_61_70)
-CUSTOM_BUILDERS.update(_CB_71_80)
-CUSTOM_BUILDERS.update(_CB_81_90)
-CUSTOM_BUILDERS.update(_CB_91_100)
+def _load_detailed():
+    global _DETAILED_LOADED
+    if _DETAILED_LOADED:
+        return
+    _DETAILED_LOADED = True
+    import importlib
+    for _m in _DETAILED_MODULES:
+        CUSTOM_BUILDERS.update(importlib.import_module(_m).CUSTOM_BUILDERS)

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_boat.mp4"
 POSTER_PNG = "boat_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (480.0, 260.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((937.6, 326.88), 26.0), ((885.6, 319.28), 16.0), ((833.6, 311.68), 10.0)]
+BUBBLE_C = (480.0, 250.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 200.0
+TRAILS = [((902.4, 536.0), 26.0), ((854.4, 503.5), 16.0), ((806.4, 471.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('노를 저으면 물이 갈라진다', '어디로든 흘러가 보자')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="boat", bg="water", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=214, handprop="none",
-        custom='boat')
+        custom='d_boat')

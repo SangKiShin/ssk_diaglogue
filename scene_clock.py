@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (1050.0, 180.0)
 BUBBLE_RX, BUBBLE_RY = 380.0, 130.0
-TRAILS = [((654.0, 317.28), 26.0), ((699.0, 301.68), 16.0), ((744.0, 286.08), 10.0)]
+TRAILS = [((566.0, 426.4), 26.0), ((621.0, 398.4), 16.0), ((676.0, 370.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('시계 바늘이 움직인다', '시간은 멈추지 않는다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="clock", bg="room", arm="down",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=662, handprop="none",
-        custom='clock')
+        custom='d_clock')

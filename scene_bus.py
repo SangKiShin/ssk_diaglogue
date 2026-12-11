@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_bus.mp4"
 POSTER_PNG = "bus_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 290.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 210.0
-TRAILS = [((922.0, 330.48), 26.0), ((982.0, 325.88), 16.0), ((1042.0, 321.28), 10.0)]
+BUBBLE_C = (500.0, 240.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((1239.2, 432.72), 26.0), ((1155.2, 410.82), 16.0), ((1071.2, 388.92), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('버스 창밖 풍경이 흐른다', '내리는 곳은 아직 멀다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="chair", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=277, handprop="none",
-        custom='bus')
+        custom='d_bus')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_bicycle.mp4"
 POSTER_PNG = "bicycle_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((878.0, 329.28), 26.0), ((943.0, 323.68), 16.0), ((1008.0, 318.08), 10.0)]
+BUBBLE_C = (500.0, 235.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((896.0, 402.2), 26.0), ((851.0, 383.2), 16.0), ((806.0, 364.2), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('바람이 얼굴을 스친다', '페달을 밟을수록 멀어진다')
@@ -29,4 +29,4 @@ def build_scene():
         family="walk", prop="bicycle", bg="field", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=298, handprop="none",
-        custom='bicycle')
+        custom='d_bicycle')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_camping.mp4"
 POSTER_PNG = "camping_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (480.0, 260.0)
+BUBBLE_C = (480.0, 250.0)
 BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
-TRAILS = [((1157.6, 326.88), 26.0), ((1080.6, 319.28), 16.0), ((1003.6, 311.68), 10.0)]
+TRAILS = [((761.6, 558.0), 26.0), ((729.6, 523.0), 16.0), ((697.6, 488.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('모닥불이 타닥거린다', '밤하늘에 별이 뜬다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="fire", bg="night", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=179, handprop="none",
-        custom='camping')
+        custom='d_camping')

@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_bridge.mp4"
 POSTER_PNG = "bridge_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1450.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((966.0, 329.28), 26.0), ((1021.0, 323.68), 16.0), ((1076.0, 318.08), 10.0)]
+BUBBLE_C = (1420.0, 240.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((786.4, 442.4), 26.0), ((858.4, 419.4), 16.0), ((930.4, 396.4), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('강물이 다리 아래 흐른다', '흐르는 것은 멈추지 않아')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="water", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=312, handprop="none",
-        custom='bridge')
+        custom='d_bridge')

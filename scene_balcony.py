@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_balcony.mp4"
 POSTER_PNG = "balcony_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (540.0, 320.0)
-BUBBLE_RX, BUBBLE_RY = 460.0, 250.0
-TRAILS = [((1032.8, 334.08), 26.0), ((976.8, 332.48), 16.0), ((920.8, 330.88), 10.0)]
+BUBBLE_C = (1450.0, 300.0)
+BUBBLE_RX, BUBBLE_RY = 440.0, 220.0
+TRAILS = [((746.0, 432.0), 26.0), ((826.0, 417.0), 16.0), ((906.0, 402.0), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('화분에 물을 준다', '초록이 조금 자랐다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="plant", bg="city", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=81, handprop="none",
-        custom='balcony')
+        custom='d_balcony')

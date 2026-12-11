@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_bookstore.mp4"
 POSTER_PNG = "bookstore_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (1440.0, 200.0)
-BUBBLE_RX, BUBBLE_RY = 400.0, 150.0
-TRAILS = [((1299.2, 319.68), 26.0), ((1315.2, 306.08), 16.0), ((1331.2, 292.48), 10.0)]
+BUBBLE_C = (1400.0, 245.0)
+BUBBLE_RX, BUBBLE_RY = 400.0, 185.0
+TRAILS = [((740.0, 434.2), 26.0), ((815.0, 412.7), 16.0), ((890.0, 391.2), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('책장에는 세상이 가득하다', '오늘은 어떤 책을 고를까')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=326, handprop="book",
-        custom='bookstore')
+        custom='d_bookstore')

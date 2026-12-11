@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_cat.mp4"
 POSTER_PNG = "cat_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (480.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 430.0, 200.0
-TRAILS = [((1052.0, 394.4), 26.0), ((987.0, 381.4), 16.0), ((922.0, 368.4), 10.0)]
+BUBBLE_C = (480.0, 260.0)
+BUBBLE_RX, BUBBLE_RY = 420.0, 190.0
+TRAILS = [((1157.6, 444.8), 26.0), ((1080.6, 423.8), 16.0), ((1003.6, 402.8), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('고양이가 곁에서 운다', '따뜻한 털이 닿는다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit_knee", prop="cat", bg="room", arm="forward",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=613, handprop="none",
-        custom='cat')
+        custom='d_cat')

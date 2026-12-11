@@ -12,9 +12,9 @@ OUT_MP4 = "charcoal_autumn_leaves.mp4"
 POSTER_PNG = "autumn_leaves_poster.png"
 POSTER_T = 12.2
 
-BUBBLE_C = (500.0, 280.0)
-BUBBLE_RX, BUBBLE_RY = 420.0, 200.0
-TRAILS = [((1072.0, 329.28), 26.0), ((1007.0, 323.68), 16.0), ((942.0, 318.08), 10.0)]
+BUBBLE_C = (480.0, 200.0)
+BUBBLE_RX, BUBBLE_RY = 380.0, 170.0
+TRAILS = [((1008.0, 448.16), 26.0), ((948.0, 419.96), 16.0), ((888.0, 391.76), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('낙엽이 발밑에서 바스락', '가을이 깊어진다')
@@ -29,4 +29,4 @@ def build_scene():
         family="sit", prop="bench", bg="field", arm="rest",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=354, handprop="none",
-        custom='autumn_leaves')
+        custom='d_autumn_leaves')

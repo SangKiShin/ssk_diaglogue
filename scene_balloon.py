@@ -14,7 +14,7 @@ POSTER_T = 12.2
 
 BUBBLE_C = (480.0, 280.0)
 BUBBLE_RX, BUBBLE_RY = 430.0, 210.0
-TRAILS = [((1245.6, 329.28), 26.0), ((1158.6, 323.68), 16.0), ((1071.6, 318.08), 10.0)]
+TRAILS = [((1333.6, 429.6), 26.0), ((1236.6, 412.6), 16.0), ((1139.6, 395.6), 10.0)]
 
 TYPING_T0, TYPING_T1 = 7.9, 10.4
 TEXT_LINES = ('풍선이 하늘로 올라간다', '손을 놓으면 날아간다')
@@ -29,4 +29,4 @@ def build_scene():
         family="stand", prop="none", bg="field", arm="up",
         bubble_c=BUBBLE_C, bubble_rx=BUBBLE_RX, bubble_ry=BUBBLE_RY,
         trails=TRAILS, shift=(0, 0), seed=627, handprop="balloon",
-        custom='balloon')
+        custom='d_balloon')
