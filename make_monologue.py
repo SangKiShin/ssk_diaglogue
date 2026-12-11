@@ -9,6 +9,8 @@ txt의 비어있지 않은 줄 1줄 = 문장 1개 = 구간 1개. 각 문장에 1
 
   python3 make_monologue.py sample_dialogue.txt                    # 기본 출력
   python3 make_monologue.py sample_dialogue.txt --seed 7 -o out/monologue_sample.mp4
+  # 시드를 주지 않으면 현재 시각(초 단위 epoch)을 시드로 쓴다. 쓴 시드는
+  # 화면과 계획 파일에 출력되므로, 같은 시드로 다시 만들면 배정이 똑같다.
   python3 make_monologue.py sample_dialogue.txt --plan-only        # 배정만 확인
   python3 make_monologue.py sample_dialogue.txt stills             # 문장별 스틸 PNG
   python3 make_monologue.py --list                                 # 씬 목록
@@ -42,6 +44,7 @@ import random
 import subprocess
 import sys
 import tempfile
+import time
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -331,7 +334,7 @@ def main():
     ap.add_argument("-o", "--out", default=None,
                     help="출력 mp4 경로(기본 out/monologue.mp4)")
     ap.add_argument("--seed", type=int, default=None,
-                    help="씬 배정 시드(지정하지 않으면 무작위, 사용한 시드를 출력)")
+                    help="씬 배정 시드(기본: 현재 시각 초 단위 epoch, 사용한 시드를 출력)")
     ap.add_argument("--scenes", default=None,
                     help="배정 풀을 제한할 씬 id 목록(쉼표 구분, 예: bench,reading,window)")
     ap.add_argument("--hold", type=float, default=1.4, help="타이핑 끝 후 유지(초, 기본 1.4)")
@@ -391,7 +394,8 @@ def main():
     else:
         pool = sorted(scenes_all)
 
-    seed = args.seed if args.seed is not None else random.SystemRandom().randint(0, 2 ** 31 - 1)
+    # 시드 기본값: 현재 시각(초 단위 epoch). 지정하면 그 값을 쓴다.
+    seed = args.seed if args.seed is not None else int(time.time())
     assigned = assign_scenes(lines, pool, seed)
     print_assignment(lines, assigned, seed)
 
