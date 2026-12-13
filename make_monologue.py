@@ -20,6 +20,8 @@ txt의 비어있지 않은 줄 1줄 = 문장 1개 = 구간 1개. 각 문장에 1
   python3 make_monologue.py sample_dialogue.txt --music bgm.wav   # 배경 음악 + 시작/끝 페이드
   python3 make_monologue.py sample_dialogue.txt --title "10년의 계획"
                                                         # 시작 카드에 제목 표기
+  python3 make_monologue.py sample_dialogue.txt --scenes-per-line 2
+                                                        # 문장마다 씬 2개, 문장은 이어짐
 
 인트로(--intro): 각 구간은 씬이 그려지는 인트로(약 6초) 뒤에 말풍선이
 뜬다. 선택한 모드는 첫 구간을 포함해 모든 구간에 적용한다.
@@ -36,6 +38,11 @@ fade out(기본 1초, --music-fade로 조절)을 적용한다. mp4 모드에서�
 종료 2.0초). 시작 카드에는 --title로 준 대화 제목이 들어가고, 없으면
 제목 없이 표지만 나온다. 종료 카드에는 글자가 없다. --no-bookends로
 끌 수 있다.
+
+씬 이어가기(--scenes-per-line N): 문장 1개에 씬을 N개 배정한다. 첫 씬에서
+문장이 타이핑되고, 이어지는 씬에서는 같은 문장이 이미 다 뜬 상태로 남아
+있는 동안 배경 그림만 새로 그려진다. 긴 음악에 맞춰 문장을 잘게 나누지
+않고 시간을 늘리고 싶을 때 쓴다.
 """
 import argparse
 import math
@@ -87,6 +94,29 @@ def assign_scenes(lines, pool, seed):
 
 # 인트로 모드 → 리빌 배율. 첫 구간을 포함해 모든 구간에 적용한다.
 INTRO_SCALES = {"full": 1.0, "fast": 0.05, "skip": 0.0}
+
+
+def make_segment_scene(scene, text, hold, cps, reveal_scale, continuation=False):
+    """구간 1개의 DialogueScene을 만든다.
+
+    continuation=True면 같은 문장의 이어지는 씬이다. 문장을 다시 타이핑하지
+    않고 처음부터 다 뜬 상태로 두고, 배경 그림이 그려지는 동안 그대로
+    남아 있게 한다. 구간 길이는 타이핑 시간만 뺀 첫 구간과 같은 구조다.
+    """
+    sc = DialogueScene(scene, [text], hold=hold, cps=cps,
+                       reveal_scale=reveal_scale)
+    if continuation:
+        sc.dur = (sc.intro_end + eng.T_TYPE_DELAY + hold
+                  + eng.T_FADE + eng.OUTRO)
+        seg = sc.segs[0]
+        # 말풍선 팝·타이핑을 구간 시작 전으로 보내 처음부터 완성 상태로 둔다.
+        # t_end를 구간 뒤로 보내 씬이 바뀌기 전에 페이드아웃되지 않게 한다.
+        seg["t_trail"] = -10.0
+        seg["t_cloud"] = -9.0
+        seg["t_type0"] = -8.0
+        seg["t_type1"] = -7.0
+        seg["t_end"] = sc.dur + 10.0
+    return sc
 
 
 def write_plan(path, lines, scenes, seed, hold, cps, durs=None, total=None,
@@ -337,6 +367,9 @@ def main():
                     help="씬 배정 시드(기본: 현재 시각 초 단위 epoch, 사용한 시드를 출력)")
     ap.add_argument("--scenes", default=None,
                     help="배정 풀을 제한할 씬 id 목록(쉼표 구분, 예: bench,reading,window)")
+    ap.add_argument("--scenes-per-line", type=int, default=1,
+                    help="문장 1개에 배정할 씬 수(기본 1). 2 이상이면 문장은 "
+                         "그대로 남아 있고 배경 씬만 이어서 바뀐다")
     ap.add_argument("--hold", type=float, default=1.4, help="타이핑 끝 후 유지(초, 기본 1.4)")
     ap.add_argument("--cps", type=float, default=10.0, help="타이핑 속도(자/초, 기본 10)")
     ap.add_argument("--intro", default="full", choices=sorted(INTRO_SCALES),
@@ -394,10 +427,19 @@ def main():
     else:
         pool = sorted(scenes_all)
 
+    if args.scenes_per_line < 1:
+        ap.error("--scenes-per-line은 1 이상이어야 합니다")
+
     # 시드 기본값: 현재 시각(초 단위 epoch). 지정하면 그 값을 쓴다.
     seed = args.seed if args.seed is not None else int(time.time())
-    assigned = assign_scenes(lines, pool, seed)
-    print_assignment(lines, assigned, seed)
+    # 구간 목록: (씬 id, 문장, 이어지는 씬 여부). 문장마다 씬을
+    # scenes_per_line개씩 배정하고, 두 번째 씬부터는 continuation이다.
+    seg_lines = []
+    for s in lines:
+        for k in range(args.scenes_per_line):
+            seg_lines.append((s, k > 0))
+    assigned = assign_scenes(seg_lines, pool, seed)
+    print_assignment([s for s, _ in seg_lines], assigned, seed)
 
     dst = args.out or os.path.join(eng.OUT, "monologue.mp4")
     plan_path = plan_path_for(dst)
@@ -408,7 +450,7 @@ def main():
     if args.plan_only:
         if args.music:
             print("--music은 mp4 모드에서만 적용됩니다 (계획만 저장)", file=sys.stderr)
-        write_plan(plan_path, lines, assigned, seed, args.hold, args.cps, intro=args.intro,
+        write_plan(plan_path, [s for s, _ in seg_lines], assigned, seed, args.hold, args.cps, intro=args.intro,
                    title=args.title, bookends=not args.no_bookends)
         print("계획만 저장했습니다: %s" % plan_path)
         return
@@ -420,23 +462,27 @@ def main():
     seg_paths = []
     tmpdir = tempfile.mkdtemp(prefix="monologue_", dir=eng.OUT)
     try:
-        for i, (sid, s) in enumerate(zip(assigned, lines)):
+        for i, (sid, (s, continuation)) in enumerate(zip(assigned, seg_lines)):
             scene = eng.load_scene(sid)
             scale = rest_scale
-            sc = DialogueScene(scene, [s], hold=args.hold, cps=args.cps,
-                               reveal_scale=scale)
+            sc = make_segment_scene(scene, s, args.hold, args.cps, scale,
+                                    continuation=continuation)
             durs.append(sc.dur)
             if mode == "stills":
                 # 말풍선 문구가 다 뜬 시점의 스틸 1장
-                t = sc.segs[0]["t_type1"] + min(0.7, args.hold * 0.5)
-                t = min(t, sc.dur - 1.0)
+                if continuation:
+                    t = sc.dur * 0.5
+                else:
+                    t = sc.segs[0]["t_type1"] + min(0.7, args.hold * 0.5)
+                    t = min(t, sc.dur - 1.0)
                 pth = os.path.join(eng.PREV, "monologue_%02d_%s.png" % (i, sid))
                 Image.fromarray(sc.render(t)).save(pth)
                 print("wrote %s  (%.2fs, t=%.2f)" % (pth, sc.dur, t))
                 continue
             seg_path = os.path.join(tmpdir, "seg_%02d.mp4" % i)
-            print("구간 [%d/%d] scene=%s dur=%.2fs → %s"
-                  % (i + 1, len(lines), sid, sc.dur, seg_path))
+            print("구간 [%d/%d] scene=%s dur=%.2fs%s → %s"
+                  % (i + 1, len(seg_lines), sid, sc.dur,
+                     " (문장 이어짐)" if continuation else "", seg_path))
             eng.render_mp4(sc.render, sc.dur, seg_path)
             seg_paths.append(seg_path)
     finally:
@@ -451,10 +497,10 @@ def main():
         if args.music:
             print("--music은 mp4 모드에서만 적용됩니다 (스틸에는 소리가 없습니다)",
                   file=sys.stderr)
-        write_plan(plan_path, lines, assigned, seed, args.hold, args.cps,
+        write_plan(plan_path, [s for s, _ in seg_lines], assigned, seed, args.hold, args.cps,
                    durs=durs, total=sum(durs), intro=args.intro,
                    title=args.title, bookends=not args.no_bookends)
-        print("스틸 %d장 완료, 계획: %s" % (len(lines), plan_path))
+        print("스틸 %d장 완료, 계획: %s" % (len(seg_lines), plan_path))
         return
 
     total = sum(durs)
@@ -489,7 +535,7 @@ def main():
     except OSError:
         pass
 
-    write_plan(plan_path, lines, assigned, seed, args.hold, args.cps,
+    write_plan(plan_path, [s for s, _ in seg_lines], assigned, seed, args.hold, args.cps,
                durs=durs, total=total, intro=args.intro,
                music=args.music if music_applied else None,
                music_fade=args.music_fade if music_applied else None,
@@ -497,12 +543,16 @@ def main():
     # 마지막 구간 포스터 1장 (마지막 구간과 같은 인트로 배율로)
     scene = eng.load_scene(assigned[-1])
     last_scale = rest_scale
-    sc = DialogueScene(scene, [lines[-1]], hold=args.hold, cps=args.cps,
-                       reveal_scale=last_scale)
-    poster_t = min(sc.segs[0]["t_type1"] + min(0.7, args.hold * 0.5), sc.dur - 1.0)
+    sc = make_segment_scene(scene, seg_lines[-1][0], args.hold, args.cps,
+                            last_scale, continuation=seg_lines[-1][1])
+    if seg_lines[-1][1]:
+        poster_t = sc.dur * 0.5
+    else:
+        poster_t = min(sc.segs[0]["t_type1"] + min(0.7, args.hold * 0.5),
+                       sc.dur - 1.0)
     poster_path = os.path.splitext(dst)[0] + "_poster.png"
     Image.fromarray(sc.render(poster_t)).save(poster_path)
-    print("done %s  (총 %.2fs, 구간 %d개)" % (dst, total, len(lines)))
+    print("done %s  (총 %.2fs, 구간 %d개)" % (dst, total, len(seg_lines)))
     print("계획: %s" % plan_path)
     print("포스터: %s" % poster_path)
 
