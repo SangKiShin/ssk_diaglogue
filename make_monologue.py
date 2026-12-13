@@ -25,8 +25,9 @@ txt의 비어있지 않은 줄 1줄 = 문장 1개 = 구간 1개. 각 문장에 1
 
 인트로(--intro): 각 구간은 씬이 그려지는 인트로(약 6초) 뒤에 말풍선이
 뜬다. 선택한 모드는 첫 구간을 포함해 모든 구간에 적용한다.
-full(기본)=그대로, fast=리빌 20배 빠름(인트로 약 0.8초, full보다
-구간당 약 1초 단축), skip=리빌 없이 씬이 다 그려진 상태로 시작(약 0.5초).
+full(기본)=그대로, medium=리빌 2배 빠름(인트로 약 3초),
+fast=리빌 20배 빠름(인트로 약 0.8초, full보다 구간당 약 1초 단축),
+skip=리빌 없이 씬이 다 그려진 상태로 시작(약 0.5초).
 머무는 시간(hold)은 건드리지 않는다. 글자를 읽을 시간이 필요하다.
 
 음악(--music): .wav 등 오디오 파일을 영상의 소리로 쓴다. 음악이 영상보다
@@ -93,7 +94,7 @@ def assign_scenes(lines, pool, seed):
 
 
 # 인트로 모드 → 리빌 배율. 첫 구간을 포함해 모든 구간에 적용한다.
-INTRO_SCALES = {"full": 1.0, "fast": 0.05, "skip": 0.0}
+INTRO_SCALES = {"full": 1.0, "medium": 0.5, "fast": 0.05, "skip": 0.0}
 
 
 def make_segment_scene(scene, text, hold, cps, reveal_scale, continuation=False):
@@ -374,6 +375,7 @@ def main():
     ap.add_argument("--cps", type=float, default=10.0, help="타이핑 속도(자/초, 기본 10)")
     ap.add_argument("--intro", default="full", choices=sorted(INTRO_SCALES),
                     help="모든 구간의 인트로: full=그대로(약 6초), "
+                         "medium=리빌 2배 빠름(약 3초), "
                          "fast=리빌 20배 빠름(구간당 약 1초 단축), "
                          "skip=리빌 없음(약 0.5초). 기본 full")
     ap.add_argument("--music", default=None,
