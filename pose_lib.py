@@ -1014,8 +1014,8 @@ def _custom_finish(L, new, bubble_c, rx, ry, trails, dx, dy):
 
 CUSTOM_BUILDERS = {}
 
-# ------------------------------------------------- detailed 1-100 (세밀화) ---
-# 100개 씬 세밀화: detailed_XX_YY.py 모듈의 d_<id> 빌더를 합친다.
+# ------------------------------------------------- detailed 1-120 (세밀화) ---
+# 120개 씬 세밀화: detailed_XX_YY.py 모듈의 d_<id> 빌더를 합친다.
 # 정적 import를 쓰면 순환 참조가 된다(detailed 모듈이 `import pose_lib`를
 # 먼저 하면, pose_lib 끝의 from detailed ... import가 아직 정의되지 않은
 # CUSTOM_BUILDERS를 가져오려 하기 때문). 그래서 build_scene()에서 처음
@@ -1023,7 +1023,7 @@ CUSTOM_BUILDERS = {}
 _DETAILED_MODULES = ("detailed_01_10", "detailed_11_20", "detailed_21_30",
                      "detailed_31_40", "detailed_41_50", "detailed_51_60",
                      "detailed_61_70", "detailed_71_80", "detailed_81_90",
-                     "detailed_91_100")
+                     "detailed_91_100", "detailed_101_110", "detailed_111_120")
 _DETAILED_LOADED = False
 
 

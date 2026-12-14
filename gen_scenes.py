@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""97개 씬 생성기 — SCENES_100.md 4~100번.
+"""117개 씬 생성기 — SCENES_100.md 4~120번.
 
 pose_lib.py의 공용 템플릿 + 아래 SPEC 표에서 scene_<id>.py를 만든다.
-씬 파일을 손으로 97개 쓰지 않는다. 바꾸려면 SPEC이나 pose_lib.py를 고치고
+씬 파일을 손으로 117개 쓰지 않는다. 바꾸려면 SPEC이나 pose_lib.py를 고치고
 이 스크립트를 다시 돌린다. 기존 3개(bench/reading/guitar)는 건드리지 않는다.
 
 사용법: python3 gen_scenes.py
@@ -115,6 +115,26 @@ SPEC = [
     ("door", "stand", "door", "room", "down", "none", "left", "열린 문 앞에 서 있는 사람", "문이 활짝 열렸다", "저 너머로 나가 보자", "d_door"),
     ("crossroads", "stand", "none", "field", "down", "none", "center", "갈림길에 서 있는 사람", "길이 두 갈래로 나뉜다", "어느 쪽으로 갈까", "d_crossroads"),
     ("homecoming", "walk", "none", "city", "down", "none", "left", "집 앞 골목으로 들어서는 사람", "익숙한 골목이 반긴다", "집에 돌아왔다", "d_homecoming"),
+    ("metronome", "sit", "table", "room", "forward", "none", "left", "메트로놈 앞에 앉은 사람", "똑딱, 박자를 잡아 준다", "느리게, 정확하게", "d_metronome"),
+    ("sheet_music", "stand", "none", "room", "forward", "none", "right", "악보를 넘기는 사람", "다음 페이지로 넘어간다", "음표가 줄줄이 이어진다", "d_sheet_music"),
+    ("string_change", "sit", "chair", "room", "forward", "none", "right", "기타 줄을 가는 사람", "새 줄을 감아 올린다", "소리가 다시 맑아진다", "d_string_change"),
+    ("headphones", "sit", "chair", "room", "rest", "none", "left", "헤드폰 끼고 음악 듣는 사람", "음악이 방을 가득 채운다", "눈을 감고 듣는다", "d_headphones"),
+    ("recording", "sit", "chair", "room", "forward", "none", "right", "폰으로 녹음하는 사람", "오늘의 연주를 남긴다", "틀려도 다시 하면 돼", "d_recording"),
+    ("humming", "walk", "none", "field", "down", "none", "center", "콧노래 부르며 걷는 사람", "콧노래가 절로 나온다", "발걸음이 가벼워진다", "d_humming"),
+    ("rhythm_tap", "sit", "desk", "room", "forward", "none", "left", "책상을 손가락으로 두드리는 사람", "손가락이 박자를 센다", "리듬이 몸에 밴다", "d_rhythm_tap"),
+    ("guitar_case", "walk", "none", "city", "down", "none", "center", "기타 케이스를 메고 걷는 사람", "기타를 메고 길을 나선다", "어디서든 연주할 수 있다", "d_guitar_case"),
+    ("tuning", "sit", "chair", "room", "forward", "none", "right", "튜닝 포크를 귀에 댄 사람", "포크 소리에 귀를 기울인다", "음이 제자리를 찾는다", "d_tuning"),
+    ("stage", "stand", "none", "room", "down", "none", "center", "무대 조명 아래 선 사람", "조명이 나를 비춘다", "첫 음 전, 숨을 고른다", "d_stage"),
+    ("train_window", "sit", "chair", "room", "rest", "none", "left", "기차 창밖을 보는 사람", "창밖 풍경이 흘러간다", "어디까지 왔을까", "d_train_window"),
+    ("map", "stand", "none", "field", "forward", "none", "center", "지도를 펼치고 보는 사람", "지도를 펼쳐 본다", "길은 여기 어딘가", "d_map"),
+    ("signpost", "stand", "none", "field", "down", "none", "right", "이정표 앞에 선 사람", "표지판이 여럿이다", "마음이 정하는 쪽으로", "d_signpost"),
+    ("backpack", "walk", "none", "field", "forward", "none", "center", "배낭 메고 걷는 사람", "배낭이 조금 무겁다", "그래도 걸어간다", "d_backpack"),
+    ("harbor_wait", "sit", "none", "water", "rest", "none", "left", "항구에서 배를 기다리는 사람", "배를 기다리는 시간", "갈매기가 운다", "d_harbor_wait"),
+    ("rest_stop", "sit", "table", "field", "forward", "cup", "left", "휴게소에서 쉬는 사람", "잠시 쉬어 간다", "다시 출발할 힘", "d_rest_stop"),
+    ("night_train", "lie", "bed", "night", "lie", "none", "lie", "밤 기차에서 자는 사람", "기차가 밤을 달린다", "꿈속에서도 여행 중", "d_night_train"),
+    ("compass", "stand", "none", "field", "forward", "none", "center", "나침반을 보는 사람", "나침반을 들여다본다", "방향은 정해졌다", "d_compass"),
+    ("tunnel_exit", "walk", "none", "field", "down", "none", "center", "터널을 빠져나오는 사람", "터널 끝이 밝아진다", "빛 속으로 걸어간다", "d_tunnel_exit"),
+    ("summit_flag", "stand", "none", "field", "up", "none", "center", "정상에 깃발을 꽂는 사람", "정상이다, 해냈다", "구름이 발아래 있다", "d_summit_flag"),
 ]
 
 # side별 인물 shift와 말풍선. 인물 머리(shift 후) 쪽으로 꼬리를 잇는다.
@@ -166,7 +186,7 @@ def build_scene():
 '''
 
 
-# 맞춤 씬(11~20번) 말풍선·머리 위치(이동 후 절대좌표).
+# 맞춤 씬 말풍선·머리 위치(이동 후 절대좌표).
 # 말풍선은 윤곽선만이라 뒤 소품이 비치므로, 텍스트 영역에 소품이 안 오게
 # 씬마다 말풍선 쪽을 골랐다. head는 꼬리(trails) 계산용.
 CUSTOM_BUBBLE = {
@@ -267,6 +287,26 @@ CUSTOM_BUBBLE = {
     "door": {"bubble": (430.0, 230.0), "rx": 380.0, "ry": 170.0, "head": (950, 470)},
     "crossroads": {"bubble": (480.0, 250.0), "rx": 420.0, "ry": 200.0, "head": (1000, 470)},
     "homecoming": {"bubble": (480.0, 240.0), "rx": 420.0, "ry": 190.0, "head": (1050, 470)},
+    "metronome": {"bubble": (1420.0, 220.0), "rx": 380.0, "ry": 170.0, "head": (650, 450)},
+    "sheet_music": {"bubble": (500.0, 250.0), "rx": 400.0, "ry": 190.0, "head": (1250, 440)},
+    "string_change": {"bubble": (480.0, 240.0), "rx": 400.0, "ry": 190.0, "head": (1050, 430)},
+    "headphones": {"bubble": (1450.0, 250.0), "rx": 400.0, "ry": 190.0, "head": (960, 430)},
+    "recording": {"bubble": (480.0, 240.0), "rx": 400.0, "ry": 190.0, "head": (1300, 430)},
+    "humming": {"bubble": (480.0, 250.0), "rx": 400.0, "ry": 190.0, "head": (1000, 440)},
+    "rhythm_tap": {"bubble": (1450.0, 250.0), "rx": 400.0, "ry": 190.0, "head": (750, 450)},
+    "guitar_case": {"bubble": (470.0, 240.0), "rx": 400.0, "ry": 190.0, "head": (960, 420)},
+    "tuning": {"bubble": (480.0, 240.0), "rx": 400.0, "ry": 190.0, "head": (900, 420)},
+    "stage": {"bubble": (520.0, 220.0), "rx": 380.0, "ry": 180.0, "head": (960, 520)},
+    "train_window": {"bubble": (450.0, 220.0), "rx": 380.0, "ry": 170.0, "head": (650, 450)},
+    "map": {"bubble": (470.0, 240.0), "rx": 400.0, "ry": 190.0, "head": (960, 400)},
+    "signpost": {"bubble": (1450.0, 250.0), "rx": 400.0, "ry": 190.0, "head": (1150, 450)},
+    "backpack": {"bubble": (480.0, 250.0), "rx": 400.0, "ry": 190.0, "head": (950, 430)},
+    "harbor_wait": {"bubble": (470.0, 230.0), "rx": 380.0, "ry": 170.0, "head": (650, 470)},
+    "rest_stop": {"bubble": (1450.0, 250.0), "rx": 400.0, "ry": 190.0, "head": (800, 460)},
+    "night_train": {"bubble": (1400.0, 260.0), "rx": 430.0, "ry": 200.0, "head": (620, 640)},
+    "compass": {"bubble": (480.0, 250.0), "rx": 400.0, "ry": 190.0, "head": (900, 440)},
+    "tunnel_exit": {"bubble": (470.0, 240.0), "rx": 400.0, "ry": 190.0, "head": (1150, 480)},
+    "summit_flag": {"bubble": (480.0, 250.0), "rx": 400.0, "ry": 190.0, "head": (900, 420)},
 }
 
 
@@ -281,8 +321,8 @@ def trails_for(bubble, head):
 
 
 def main():
-    assert len(SPEC) == 97, len(SPEC)
-    assert len({s[0] for s in SPEC}) == 97, "중복 id 있음"
+    assert len(SPEC) == 117, len(SPEC)
+    assert len({s[0] for s in SPEC}) == 117, "중복 id 있음"
     made = []
     for n, row in enumerate(SPEC):
         if len(row) == 10:

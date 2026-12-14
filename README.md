@@ -7,18 +7,18 @@
 그림 엔진은 공용으로 한 벌만 있고, **장면(씬)은 `scene_*.py` 모듈로 추가**한다.
 사용자는 `--scene`으로 씬을 골라 단독 컷이든 대사 시퀀스든 같은 방식으로 만든다.
 **독백 모드(`make_monologue.py`)**는 txt의 문장마다 다른 씬을 배정해 하나의
-모놀로그 영상으로 이어 붙인다. 씬은 현재 **100개**다(10개 카테고리 × 10개).
+모놀로그 영상으로 이어 붙인다. 씬은 현재 **120개**다(12개 카테고리 × 10개).
 
 ## 구성 관계
 
 ```
 engine.py  ← 그림 엔진 (스트로크·해칭·레이어·질감·후처리·인코딩 + 씬 발견)
    │
-   ├─ gen_scenes.py + pose_lib.py      씬 97개 생성기 (SPEC → scene_*.py)
+   ├─ gen_scenes.py + pose_lib.py      씬 117개 생성기 (SPEC → scene_*.py)
    ├─ detail_lib.py + detailed_*.py   세밀 목탄화 공용 헬퍼·씬별 빌더
    ├─ scene_bench.py / scene_reading.py / scene_guitar.py
    │                                  직접 작성한 원본 3개 씬
-   ├─ scene_<id>.py × 100             씬 모듈 (SCENES_100.md에 전체 목록)
+   ├─ scene_<id>.py × 120             씬 모듈 (SCENES_100.md에 전체 목록)
    │
    ├─ make_motion.py    단독 컷 CLI   → out/charcoal_<씬>.mp4 + <씬> 포스터
    ├─ make_dialogue.py  대사 시퀀스 CLI → out/dialogue_<씬>.mp4
@@ -39,7 +39,7 @@ engine.py  ← 그림 엔진 (스트로크·해칭·레이어·질감·후처리
 
 ## 씬 목록
 
-100개 씬, 10개 카테고리 × 10개. 전체 목록과 설명은 `SCENES_100.md`에 있다.
+120개 씬, 12개 카테고리 × 10개. 전체 목록과 설명은 `SCENES_100.md`에 있다.
 
 | 카테고리 | 번호 | 내용 |
 |---|---|---|
@@ -53,9 +53,11 @@ engine.py  ← 그림 엔진 (스트로크·해칭·레이어·질감·후처리
 | H. 몸·운동·건강 | 71–80 | running, yoga, swim, stretch, hike, skateboard, taiji, nap, walk_dog, jump |
 | I. 사람·관계 | 81–90 | phone, letter, gift, party, album, friend_wait, goodbye, reunion, frame, cat |
 | J. 마음·상상 | 91–100 | dream, balloon, kite, paper_plane, lantern, shooting_star, clock, door, crossroads, homecoming |
+| K. 음악·연습 | 101–110 | metronome, sheet_music, string_change, headphones, recording, humming, rhythm_tap, guitar_case, tuning, stage |
+| L. 여정·길 | 111–120 | train_window, map, signpost, backpack, harbor_wait, rest_stop, night_train, compass, tunnel_exit, summit_flag |
 
 ```bash
-python3 make_monologue.py --list     # 씬 100개 목록 (id + 설명)
+python3 make_monologue.py --list     # 씬 120개 목록 (id + 설명)
 python3 make_motion.py --list        # 같은 목록
 ```
 
@@ -96,7 +98,7 @@ python3 make_dialogue.py my.txt --scene reading -o out/x.mp4 --cps 12 --hold 1.2
 
 ## 독백 모드 (`make_monologue.py`)
 
-txt의 비어있지 않은 줄 1줄 = 문장 1개 = 구간 1개. 각 문장에 100개 씬 중 하나를
+txt의 비어있지 않은 줄 1줄 = 문장 1개 = 구간 1개. 각 문장에 120개 씬 중 하나를
 **무작위로 배정**해 이어 붙인 모놀로그 mp4를 만든다. 배정은 덱을 섞어 뽑는 방식이라
 풀이 다 떨어지기 전에는 씬이 반복되지 않고, 연속된 두 문장에 같은 씬이 오지 않는다.
 각 구간은 `make_dialogue.DialogueScene`으로 따로 렌더한 뒤 ffmpeg concat으로 잇는다.
@@ -114,7 +116,7 @@ python3 make_monologue.py 내글.txt --scenes bench,reading,window   # 배정 �
 |---|---|---|
 | `-o` | `out/monologue.mp4` | 출력 mp4 경로 |
 | `--seed` | 현재 시각(초 단위 epoch) | 씬 배정 시드. 같은 시드면 같은 배정. 지정 안 하면 현재 시각을 시드로 쓰고, 쓴 시드를 출력한다 |
-| `--scenes` | 100개 전체 | 배정 풀을 제한할 씬 id 목록(쉼표 구분) |
+| `--scenes` | 120개 전체 | 배정 풀을 제한할 씬 id 목록(쉼표 구분) |
 | `--hold` | 1.4 | 타이핑 끝 후 유지(초). **글 읽을 시간이라 줄이지 않는다** |
 | `--cps` | 10 | 타이핑 속도(자/초) |
 | `--intro` | `full` | 모든 구간의 인트로(첫 구간 포함). 아래 참조 |
@@ -253,3 +255,9 @@ wind 5.41초 + 종료 카드 2.0초.
 2026-12-10~11: 씬을 100개로 확장하고 세밀 목탄화로 다시 그렸다(`gen_scenes.py` +
 `pose_lib.py` + `detail_lib.py`/`detailed_*.py`). 독백 모드(`make_monologue.py`)를
 추가했다: 문장마다 다른 씬 배정, 인트로 단축(fast/skip), 시작·종료 카드, 배경 음악.
+
+2026-12-14: 음악·연습 카테고리(K, 101~110번)를 추가했다: 메트로놈·악보·줄 갈기·
+헤드폰·녹음·콧노래·박자·기타 케이스·조율·무대.
+
+2026-12-14: 여정·길 카테고리(L, 111~120번)를 추가했다: 기차 창·지도·이정표·
+배낭·항구·휴게소·밤 기차·나침반·터널·정상 깃발.
